@@ -6,15 +6,15 @@
    ============================================================= */
 window.INVITATION = {
   /* ---------- Les mariés ---------- */
-  prenoms: { a: 'Fadel', b: 'Fatou Binetou' },
+  prenoms: { a: 'Mouhamed Fadel', b: 'Fatou Binetou' },
   // Initiales utilisées dans le monogramme, le sceau et les enveloppes.
   initiales: { a: 'F', b: 'F' },
 
   /* ---------- La date ---------- */
   // Date et heure exactes du début, heure de Dakar (GMT). Format AAAA-MM-JJTHH:MM:SSZ
-  unionLe: '2027-01-09T16:00:00Z',
+  unionLe: '2027-01-07T16:00:00Z',
   dateLongue: 'Jeudi 7 janvier 2027',
-  dateCourte: '9 · 1 · 2027',
+  dateCourte: '7 · 1 · 2027',
   heure: 'À partir de 16h',
 
   /* ---------- Le lieu ---------- */
@@ -56,7 +56,7 @@ window.INVITATION = {
   /* ---------- Timeline « Notre histoire » ---------- */
   histoire: [
     {
-      titre: 'La rencontre',
+      titre: 'Le Puzzle de nos vie',
       texte:
         'Tout a commencé simplement, comme les plus belles histoires : un regard, un sourire, et cette douce impression que quelque chose d’unique venait de naître.',
       photo: 'assets/photo1.jpeg',
@@ -65,19 +65,19 @@ window.INVITATION = {
       titre: 'Le déclic',
       texte:
         'De fil en aiguille, les discussions sont devenues des évidences, les instants partagés des repères. Entre respect, rires et confiance, nos cœurs se sont choisis.',
-      photo: 'assets/photo2.jpeg',
+      photo: 'assets/photo01.jpeg',
     },
     {
       titre: 'L’évidence',
       texte:
         'Guidés par la foi et soutenus par l’amour de nos familles, nous avons appris à avancer main dans la main, avec patience, tendresse et sérénité.',
-      photo: 'assets/photo3.jpeg',
+      photo: 'assets/photo02-1.jpeg',
     },
     {
       titre: 'Pour la vie',
       texte:
         'Aujourd’hui, nous ouvrons ensemble le plus beau des chapitres. Nous avons hâte de célébrer cette union devant Allah et entourés de ceux qui nous sont chers.',
-      photo: 'assets/photo4.jpeg',
+      photo: 'assets/photo04.jpeg',
     },
   ],
 
@@ -100,7 +100,7 @@ window.INVITATION = {
       'et que notre amour grandisse au fil des années :',
     ],
     signature: 'Yalna Seuy Bi Barkél.',
-    hashtags: ['#FadelEtFatouBinetou', '#9Janvier2027'],
+    hashtags: ['#Mouhamed FadelEtFatouBinetou', '#7Janvier2027'],
   },
 
   /* ---------- Le programme ----------
@@ -117,16 +117,16 @@ window.INVITATION = {
 
   /* ---------- Galerie « Nous deux » ---------- */
   galerie: [
-    { src: 'assets/diop_couple.jpeg', alt: 'Fadel et Fatou Binetou — portrait 1' },
-    { src: 'assets/photo5.jpeg', alt: 'Fadel et Fatou Binetou — portrait 2' },
-    { src: 'assets/photo6.jpeg', alt: 'Fadel et Fatou Binetou — portrait 3' },
-    { src: 'assets/photo7.jpeg', alt: 'Fadel et Fatou Binetou — portrait 4' },
-    { src: 'assets/photo8.jpeg', alt: 'Fadel et Fatou Binetou — portrait 5' },
-    { src: 'assets/photo9.jpeg', alt: 'Fadel et Fatou Binetou — portrait 6' },
-    { src: 'assets/photo10.jpeg', alt: 'Fadel et Fatou Binetou — portrait 7' },
-    { src: 'assets/photo11.jpeg', alt: 'Fadel et Fatou Binetou — portrait 8' },
-    { src: 'assets/photo12.jpeg', alt: 'Fadel et Fatou Binetou — portrait 9' },
-    { src: 'assets/photo13.jpeg', alt: 'Fadel et Fatou Binetou — portrait 10' },
+    { src: 'assets/diop_couple.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 1' },
+    { src: 'assets/photo5.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 2' },
+    { src: 'assets/photo6.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 3' },
+    { src: 'assets/photo7.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 4' },
+    { src: 'assets/photo8.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 5' },
+    { src: 'assets/photo9.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 6' },
+    { src: 'assets/photo10.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 7' },
+    { src: 'assets/photo11.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 8' },
+    { src: 'assets/photo12.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 9' },
+    { src: 'assets/photo13.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 10' },
   ],
 
   /* ---------- Livre d'or « Vos mots pour nous » ----------
@@ -192,7 +192,7 @@ window.INVITATION = {
 
   /* ---------- Contacts (section « Merci ») ---------- */
   contacts: [
-    { nom: 'Fadel', numero: '+221775555555' },
+    { nom: 'Mouhamed Fadel', numero: '+221775555555' },
     { nom: 'Fatou Binetou', numero: '+14185555555' },
   ],
 
