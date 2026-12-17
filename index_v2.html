@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Maty et Alioune — Mariage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --lait:#FAF6EE;
+    --lin:#E8DCC8;
+    --or:#B8914A;
+    --or-clair:#E9D3A0;
+    --rose:#E9C9BE;
+    --bordeaux:#5E1726;
+    --nuit:#1B0A11;
+    --encre:#2E211C;
+    --script:"Pinyon Script",cursive;
+    --serif:"Cormorant Garamond",Georgia,serif;
+    --arabic:"Amiri",serif;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--serif);
+    color:var(--encre);
+    background:var(--lait);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  body.locked{overflow:hidden;}
+
+  .container{max-width:1060px;margin:0 auto;padding:0 28px;}
+  .center{text-align:center;}
+
+  /* ============ SEAL COVER ============ */
+  .cover{
+    position:fixed;inset:0;z-index:1000;
+    background:radial-gradient(ellipse at 50% 38%,#2c0d18 0%,var(--nuit) 62%,#0e0509 100%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:34px;cursor:pointer;text-align:center;padding:30px;
+    transition:transform 1.15s cubic-bezier(.7,0,.2,1) .38s, opacity .85s ease .38s;
+    will-change:transform;
+  }
+  .cover.opened{transform:translateY(-100%);opacity:0;pointer-events:none;}
+  .seal{
+    width:210px;height:210px;border-radius:50%;position:relative;
+    display:flex;align-items:center;justify-content:center;
+    background:
+      radial-gradient(circle at 34% 28%, #b03a46 0%, #7c2230 42%, #581622 68%, #3c0e19 100%);
+    box-shadow:
+      inset 0 0 34px rgba(0,0,0,.55),
+      inset 0 2px 6px rgba(255,255,255,.12),
+      0 14px 50px rgba(0,0,0,.55),
+      0 0 0 2px rgba(233,211,160,.25);
+    transition:transform .55s cubic-bezier(.6,0,.3,1), opacity .55s ease;
+  }
+  .seal::before{
+    content:"";position:absolute;inset:9px;border-radius:50%;
+    border:2px solid rgba(233,211,160,.55);
+    box-shadow:inset 0 0 0 1px rgba(233,211,160,.2);
+  }
+  .seal::after{
+    content:"";position:absolute;inset:22px;border-radius:50%;
+    border:1px dashed rgba(233,211,160,.45);
+  }
+  .seal .monogram{
+    font-family:var(--script);font-size:60px;color:var(--or-clair);
+    line-height:1;text-shadow:0 2px 6px rgba(0,0,0,.4);letter-spacing:2px;
+  }
+  .cover.opened .seal{transform:scale(1.55);opacity:0;}
+  .seal-hint{
+    color:var(--or-clair);font-size:20px;letter-spacing:.18em;
+    text-transform:uppercase;font-weight:500;
+    animation:breathe 2.6s ease-in-out infinite;
+  }
+  .seal-hint small{display:block;font-size:13px;opacity:.6;letter-spacing:.3em;margin-top:8px;}
+  @keyframes breathe{0%,100%{opacity:.75;transform:scale(1);}50%{opacity:1;transform:scale(1.03);}}
+
+  /* ============ HERO ============ */
+  header.hero{
+    min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:90px 20px 70px;position:relative;
+    background:
+      radial-gradient(ellipse at 50% 0%,rgba(233,211,160,.25),transparent 60%),
+      var(--lait);
+  }
+  .bismillah{
+    font-family:var(--arabic);font-size:clamp(26px,4vw,40px);
+    color:var(--bordeaux);margin-bottom:30px;direction:rtl;
+  }
+  .hero .families{
+    font-style:italic;font-size:clamp(16px,2vw,20px);color:var(--or);
+    letter-spacing:.04em;margin-bottom:26px;
+  }
+  .hero h1.names{
+    font-family:var(--script);font-weight:400;
+    font-size:clamp(64px,12vw,132px);line-height:.98;
+    color:var(--bordeaux);
+    margin:6px 0 4px;
+  }
+  .hero .amp{
+    font-family:var(--serif);font-style:italic;font-weight:300;
+    font-size:clamp(24px,4vw,44px);color:var(--or);display:block;margin:8px 0 14px;
+  }
+  .hero .date{
+    font-size:clamp(18px,2.4vw,25px);color:var(--encre);letter-spacing:.14em;
+    text-transform:uppercase;font-weight:500;
+  }
+  .hero .date span{color:var(--or);}
+  .scroll-down{
+    position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
+    color:var(--or);font-size:13px;letter-spacing:.3em;text-transform:uppercase;
+    display:flex;flex-direction:column;align-items:center;gap:10px;opacity:.8;
+  }
+  .scroll-down .chev{animation:drop 2s ease-in-out infinite;}
+  @keyframes drop{0%,100%{transform:translateY(0);}50%{transform:translateY(7px);}}
+
+  /* ============ SECTION SCAFFOLD ============ */
+  section{padding:110px 0;}
+  .kicker{
+    font-size:14px;letter-spacing:.34em;text-transform:uppercase;
+    color:var(--or);font-weight:600;margin-bottom:18px;
+  }
+  h2.sec-title{
+    font-family:var(--script);font-weight:400;font-size:clamp(44px,7vw,78px);
+    color:var(--bordeaux);line-height:1.05;margin-bottom:14px;
+  }
+  .flourish{display:block;margin:18px auto 34px;width:170px;height:24px;opacity:.9;}
+
+  /* ============ PHOTOS ============ */
+  .photos{background:linear-gradient(180deg,var(--lait),#f2ead9);}
+  .photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:14px;}
+  .frame{
+    aspect-ratio:3/4;border-radius:4px;position:relative;overflow:hidden;
+    background:
+      radial-gradient(circle at 50% 40%,rgba(184,145,74,.14),transparent 55%),
+      linear-gradient(160deg,#f6efe1,#e9dcc4);
+    border:1px solid var(--lin);
+    box-shadow:0 8px 26px rgba(43,17,24,.08);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .frame::before{
+    content:"";position:absolute;inset:9px;border:1px solid rgba(184,145,74,.35);border-radius:3px;
+  }
+  .frame .ph{
+    font-family:var(--script);font-size:40px;color:var(--or);opacity:.6;line-height:1;text-align:center;
+  }
+  .frame .ph small{display:block;font-family:var(--serif);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--or);opacity:.7;margin-top:6px;}
+
+  /* ============ STORY TIMELINE ============ */
+  .story{background:var(--lait);}
+  .timeline{position:relative;max-width:760px;margin:0 auto;padding-left:0;}
+  .timeline::before{
+    content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;
+    background:linear-gradient(180deg,transparent,var(--lin) 8%,var(--lin) 92%,transparent);
+  }
+  .chapter{position:relative;margin:0 0 74px;width:50%;}
+  .chapter:nth-child(odd){padding-right:48px;text-align:right;margin-left:0;}
+  .chapter:nth-child(even){margin-left:50%;padding-left:48px;text-align:left;}
+  .chapter .dot{
+    position:absolute;top:6px;width:14px;height:14px;border-radius:50%;
+    background:var(--or);border:3px solid var(--lait);box-shadow:0 0 0 1px var(--or-clair);
+  }
+  .chapter:nth-child(odd) .dot{right:-7px;}
+  .chapter:nth-child(even) .dot{left:-7px;}
+  .chapter h3{
+    font-family:var(--script);font-weight:400;font-size:34px;color:var(--bordeaux);margin-bottom:10px;
+  }
+  .chapter p{font-size:18px;color:var(--encre);line-height:1.7;}
+
+  /* ============ POEM (dark) ============ */
+  .poem{
+    background:radial-gradient(ellipse at 50% 0%,#31101d 0%,var(--nuit) 55%,#120509 100%);
+    color:var(--lait);position:relative;overflow:hidden;
+  }
+  .poem::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 120%,rgba(184,145,74,.16),transparent 60%);
+  }
+  .poem .kicker{color:var(--or-clair);}
+  .poem h2.sec-title{color:var(--or-clair);}
+  .poem .flourish line,.poem .flourish path{stroke:var(--or-clair);}
+  .poem .flourish .diamond{fill:var(--or-clair);}
+  .poem-text{
+    max-width:640px;margin:0 auto;font-size:clamp(20px,2.6vw,27px);
+    font-style:italic;line-height:1.75;color:#f6eddb;position:relative;z-index:1;
+  }
+  .poem-text .sig{
+    display:block;margin-top:30px;font-family:var(--script);font-style:normal;
+    font-size:34px;color:var(--or-clair);
+  }
+  .tale{
+    max-width:640px;margin:70px auto 0;font-size:19px;line-height:1.8;color:#d9c9b2;
+    position:relative;z-index:1;font-style:italic;
+  }
+
+  /* ============ GALLERY (Nous deux) ============ */
+  .couple{background:linear-gradient(180deg,#f2ead9,var(--lait));}
+  .couple-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;max-width:820px;margin:0 auto;}
+  .couple-grid .frame{aspect-ratio:4/5;}
+
+  /* ============ MESSAGES ============ */
+  .messages{background:var(--lait);}
+  .msg-grid{columns:3;column-gap:22px;margin-top:8px;}
+  .msg{
+    break-inside:avoid;margin-bottom:22px;padding:26px 26px 24px;
+    background:#fffdf8;border:1px solid var(--lin);border-radius:4px;
+    position:relative;box-shadow:0 6px 20px rgba(43,17,24,.06);
+  }
+  .msg::before{
+    content:"\201C";position:absolute;top:4px;left:14px;
+    font-family:var(--serif);font-size:54px;line-height:1;color:var(--or-clair);
+  }
+  .msg p{font-size:16.5px;line-height:1.65;color:var(--encre);margin-bottom:14px;padding-top:8px;}
+  .msg .who{font-family:var(--script);font-size:24px;color:var(--bordeaux);text-align:right;}
+
+  /* ============ NAMES LIST ============ */
+  .later{background:var(--nuit);color:var(--lait);position:relative;}
+  .later::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 0%,rgba(184,145,74,.14),transparent 55%);
+  }
+  .later .kicker{color:var(--or-clair);}
+  .later h2.sec-title{color:var(--or-clair);}
+  .names-grid{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:12px 18px;
+    max-width:820px;margin:26px auto 0;position:relative;z-index:1;
+  }
+  .names-grid span{
+    font-size:17px;color:#e7d9c0;padding:7px 16px;border:1px solid rgba(233,211,160,.28);
+    border-radius:999px;letter-spacing:.02em;
+  }
+
+  /* ============ VERSE ============ */
+  .verse{background:var(--bordeaux);color:var(--lait);position:relative;overflow:hidden;}
+  .verse::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 120%,rgba(233,211,160,.14),transparent 55%);
+  }
+  .verse .arabic{
+    font-family:var(--arabic);font-size:clamp(24px,4vw,38px);direction:rtl;
+    line-height:1.9;color:var(--or-clair);max-width:760px;margin:0 auto 30px;position:relative;z-index:1;
+  }
+  .verse .fr{
+    max-width:720px;margin:0 auto 14px;font-size:20px;font-style:italic;line-height:1.8;
+    color:#f6eddb;position:relative;z-index:1;
+  }
+  .verse .ref{
+    font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:var(--or-clair);
+    position:relative;z-index:1;
+  }
+
+  /* ============ FOOTER ============ */
+  footer{
+    background:#0e0509;color:#c9b79a;text-align:center;padding:96px 20px 70px;
+  }
+  footer .outro{max-width:560px;margin:0 auto 34px;font-size:20px;font-style:italic;line-height:1.8;}
+  footer .days{
+    font-family:var(--script);font-size:42px;color:var(--or-clair);margin-bottom:16px;
+  }
+  footer .thanks{font-size:15px;letter-spacing:.24em;text-transform:uppercase;color:#8f7c5e;}
+  footer .monogram-foot{font-family:var(--script);font-size:30px;color:var(--or);margin-top:40px;opacity:.8;}
+
+  /* ============ REVEAL ============ */
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity 1s ease, transform 1s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  .reveal.d1{transition-delay:.12s;}.reveal.d2{transition-delay:.24s;}
+  .reveal.d3{transition-delay:.36s;}.reveal.d4{transition-delay:.48s;}
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:820px){
+    section{padding:84px 0;}
+    .photo-grid{grid-template-columns:repeat(2,1fr);}
+    .msg-grid{columns:2;}
+    .timeline::before{left:13px;}
+    .chapter,.chapter:nth-child(odd),.chapter:nth-child(even){
+      width:100%;margin-left:0;padding-left:48px;padding-right:0;text-align:left;
+    }
+    .chapter .dot,.chapter:nth-child(odd) .dot,.chapter:nth-child(even) .dot{left:6px;right:auto;}
+  }
+  @media (max-width:520px){
+    .photo-grid,.couple-grid{grid-template-columns:1fr;}
+    .msg-grid{columns:1;}
+    .seal{width:168px;height:168px;}
+    .seal .monogram{font-size:48px;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;animation:none !important;}
+    .reveal{opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body class="locked">
+
+  <!-- ============ SEAL COVER ============ -->
+  <div class="cover" id="cover" role="button" aria-label="Ouvrir l'invitation" tabindex="0">
+    <div class="seal"><div class="monogram" id="sealMono">M &amp; A</div></div>
+    <div class="seal-hint">Touchez le sceau pour ouvrir l'invitation<small>clic</small></div>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <p class="bismillah reveal" id="bismillah"></p>
+    <p class="families reveal d1" id="families"></p>
+    <h1 class="names reveal d2"><span id="name1"></span> <span class="amp">&amp;</span> <span id="name2"></span></h1>
+    <p class="date reveal d3" id="dateLabel"></p>
+    <div class="scroll-down reveal d4">
+      <span>Découvrir</span>
+      <span class="chev">▾</span>
+    </div>
+  </header>
+
+  <!-- ============ NOTRE MARIAGE ============ -->
+  <section class="photos">
+    <div class="container center">
+      <p class="kicker reveal">Notre mariage</p>
+      <h2 class="sec-title reveal d1">Les photos arrivent bientôt</h2>
+      <svg class="flourish reveal d2" viewBox="0 0 170 24" aria-hidden="true">
+        <line x1="0" y1="12" x2="66" y2="12" stroke="#B8914A" stroke-width="1"/>
+        <line x1="104" y1="12" x2="170" y2="12" stroke="#B8914A" stroke-width="1"/>
+        <path class="diamond" d="M85 5 L92 12 L85 19 L78 12 Z" fill="#B8914A"/>
+        <circle cx="72" cy="12" r="2" fill="#B8914A"/><circle cx="98" cy="12" r="2" fill="#B8914A"/>
+      </svg>
+      <div class="photo-grid">
+        <div class="frame reveal d1"><div class="ph">M &amp; A<small>bientôt</small></div></div>
+        <div class="frame reveal d2"><div class="ph">M &amp; A<small>bientôt</small></div></div>
+        <div class="frame reveal d3"><div class="ph">M &amp; A<small>bientôt</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NOTRE HISTOIRE ============ -->
+  <section class="story">
+    <div class="container center">
+      <p class="kicker reveal">Notre histoire</p>
+      <h2 class="sec-title reveal d1">Comment tout a commencé</h2>
+      <svg class="flourish reveal d2" viewBox="0 0 170 24" aria-hidden="true">
+        <line x1="0" y1="12" x2="66" y2="12" stroke="#B8914A" stroke-width="1"/>
+        <line x1="104" y1="12" x2="170" y2="12" stroke="#B8914A" stroke-width="1"/>
+        <path class="diamond" d="M85 5 L92 12 L85 19 L78 12 Z" fill="#B8914A"/>
+        <circle cx="72" cy="12" r="2" fill="#B8914A"/><circle cx="98" cy="12" r="2" fill="#B8914A"/>
+      </svg>
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </section>
+
+  <!-- ============ POUR VOUS DEUX ============ -->
+  <section class="poem">
+    <div class="container center">
+      <p class="kicker reveal">Pour vous deux</p>
+      <h2 class="sec-title reveal d1">Une promesse</h2>
+      <svg class="flourish reveal d2" viewBox="0 0 170 24" aria-hidden="true">
+        <line x1="0" y1="12" x2="66" y2="12" stroke="#E9D3A0" stroke-width="1"/>
+        <line x1="104" y1="12" x2="170" y2="12" stroke="#E9D3A0" stroke-width="1"/>
+        <path class="diamond" d="M85 5 L92 12 L85 19 L78 12 Z" fill="#E9D3A0"/>
+        <circle cx="72" cy="12" r="2" fill="#E9D3A0"/><circle cx="98" cy="12" r="2" fill="#E9D3A0"/>
+      </svg>
+      <div class="poem-text reveal d3" id="poemText"></div>
+      <p class="tale reveal d4" id="tale"></p>
+    </div>
+  </section>
+
+  <!-- ============ NOUS DEUX ============ -->
+  <section class="couple">
+    <div class="container center">
+      <p class="kicker reveal">Nous deux</p>
+      <h2 class="sec-title reveal d1">Nos instants</h2>
+      <svg class="flourish reveal d2" viewBox="0 0 170 24" aria-hidden="true">
+        <line x1="0" y1="12" x2="66" y2="12" stroke="#B8914A" stroke-width="1"/>
+        <line x1="104" y1="12" x2="170" y2="12" stroke="#B8914A" stroke-width="1"/>
+        <path class="diamond" d="M85 5 L92 12 L85 19 L78 12 Z" fill="#B8914A"/>
+        <circle cx="72" cy="12" r="2" fill="#B8914A"/><circle cx="98" cy="12" r="2" fill="#B8914A"/>
+      </svg>
+      <div class="couple-grid">
+        <div class="frame reveal d1"><div class="ph">M &amp; A<small>bientôt</small></div></div>
+        <div class="frame reveal d2"><div class="ph">M &amp; A<small>bientôt</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VOS MOTS POUR NOUS ============ -->
+  <section class="messages">
+    <div class="container center">
+      <p class="kicker reveal">Vos mots pour nous</p>
+      <h2 class="sec-title reveal d1">Livre d'or</h2>
+      <svg class="flourish reveal d2" viewBox="0 0 170 24" aria-hidden="true">
+        <line x1="0" y1="12" x2="66" y2="12" stroke="#B8914A" stroke-width="1"/>
+        <line x1="104" y1="12" x2="170" y2="12" stroke="#B8914A" stroke-width="1"/>
+        <path class="diamond" d="M85 5 L92 12 L85 19 L78 12 Z" fill="#B8914A"/>
+        <circle cx="72" cy="12" r="2" fill="#B8914A"/><circle cx="98" cy="12" r="2" fill="#B8914A"/>
+      </svg>
+      <div class="msg-grid" id="msgGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ UN MESSAGE POUR PLUS TARD ============ -->
+  <section class="later">
+    <div class="container center">
+      <p class="kicker reveal">Un message pour plus tard</p>
+      <h2 class="sec-title reveal d1">Vous étiez là</h2>
+      <div class="names-grid" id="namesGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ VERSE ============ -->
+  <section class="verse">
+    <div class="container center">
+      <p class="arabic reveal" id="verseArabic"></p>
+      <p class="fr reveal d1" id="verseFr"></p>
+      <p class="ref reveal d2" id="verseRef"></p>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <p class="outro" id="outro"></p>
+    <div class="days" id="daysSince"></div>
+    <p class="thanks">Merci de faire partie de notre histoire.</p>
+    <div class="monogram-foot" id="footMono"></div>
+  </footer>
+
+<script>
+/* =====================================================================
+   CONTENU — modifiez tout ici. Aucune autre modification n'est requise.
+   ===================================================================== */
+const SITE = {
+  couple: { name1: "Maty", name2: "Alioune", monogram: "M & A" },
+  dateLabel: `samedi <span>12 décembre 2026</span>, Dakar`,
+  weddingDate: "2026-12-12",
+  bismillah: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+  families: "Avec la bénédiction de leurs familles",
+
+  story: [
+    { title: "La rencontre",
+      text: "Tout commence par un ami et une idée toute simple : « Il faut que vous vous parliez. » Maty était au Canada, Alioune au Sénégal. Les premiers échanges ont été hésitants, et rien ne laissait deviner la suite." },
+    { title: "Le déclic",
+      text: "Et puis, il y a eu cet appel. Une conversation toute simple, et pourtant tout a basculé : les appels sont devenus quotidiens, les conversations ne finissaient plus. Quelques jours plus tard, ils étaient ensemble. Lui qui ne croyait pas aux amours à distance a fait une exception. Elle a accepté de se laisser surprendre." },
+    { title: "Enfin réunis",
+      text: "Maty a posé ses valises au Sénégal, et la distance a laissé place aux retrouvailles. Les mercredis étaient à elle, même si ses programmes ne faisaient pas toujours l'unanimité. Les vendredis étaient à lui, et rien d'autre ne devait s'y glisser. Les samedis, ils ont fini par les reconquérir. Entre malentendus et réconciliations, ils ont appris à se comprendre. Et ils sont devenus inséparables." },
+    { title: "Pour la vie",
+      text: "Ils ne voulaient plus seulement partager des moments : ils voulaient partager une vie. Officiellement, la décision était commune. Officieusement, on raconte que Maty a fait sa demande, et qu'Alioune a dit oui avant même la fin de la question. Certaines évidences n'ont pas besoin de longues explications." }
+  ],
+
+  poemLines: [
+    "Il a fallu un ami pour que vos voix se croisent,",
+    "un appel pour que vos cœurs se répondent,",
+    "des mercredis, des vendredis, puis tous les jours du monde.",
+    "Que votre maison soit douce, et votre amour sans fin :"
+  ],
+  poemSignature: "Yalna Seye Bi Barkél.",
+
+  tale: "Il était une fois deux cœurs qui ne se cherchaient pas. L'une vivait sous la neige du Canada, l'autre sous le soleil de Dakar. Un ami leur a dit de se parler ; ils se sont à peine entendus. Puis un jour, un téléphone a sonné. Depuis, l'océan n'est plus une distance : c'est un chemin.",
+
+  messages: [
+    { name: "Fatou Aline", text: "Qu'Allah SWT bénisse et renforce votre union ! Pluie de grâces sur vous ! Love Love❤️❤️❤️" },
+    { name: "Khadija. S.Ndiaye", text: "Yallah na len Yallah samb ar len teh yirr len . Que du bonheur inchallah. Heureux ménage rek laniou ken di nianal 🥹🫶" },
+    { name: "Papy", text: "Félicitations M Seye Yallah na Seye bi barkel. Longue vie à vous🫰🏾" },
+    { name: "Awa", text: "Fii Dunya wal Aakhira🙏🏽 Qu' Allah SWT benisse votre union. Heureux ménage Petit frère… très correct Maashallah 😍" },
+    { name: "Mamy❤️", text: "Soyez heureux ensemble pour aujourd'hui et toujours In Shaa Allah🥹❤️" },
+    { name: "Papa I F", text: "Heureux ménage les amoureux. Qu' الله vous préserve et vous protège. Take care of each other, love always win" },
+    { name: "Rosita", text: "Yalneu seuy bii barkél qu'Allah vous garde Que vos vies soient rempli de bonheur de paix de joies soyez le plié de l'un envers l'autre yalla saam léne 🥰" },
+    { name: "B", text: "Heureux ménage les Seye❤️❤️❤️❤️" },
+    { name: "Yankhoba", text: "Félicitations mon ami ! Qu'Allah bénisse votre mariage et vous accorde beaucoup d'amour et de paix❤️🙏🏽." },
+    { name: "La Solution 💯", text: "Je suis super content pour toi. Je prie que Dieu bénisse votre union, et qu'il soit au centre du foyer. Que du bonheur inshallah mon frere lazz diam kheweul rk yalla bo guiss lo ragual" },
+    { name: "Laliaaa S. 💕", text: "God is my witness im deeply happy for my brother 🥺. May this new chapter brings only delight & happiness. Qu'Allah vous protège et quIL vous couvre d'un auréole de paix et d'amour 7/24. Love, passion & devotion alwaaays!❤️" },
+    { name: "Christina", text: "Félicitations, qu'Allah swt vous accorde une longue vie et vous protège 🩵🩵🩵🩵🩵🩵 Yallah neu seuy bi barkel" },
+    { name: "Fatce", text: "Aleaaaa seyyyy bi🥺❤️❤️❤️dounddd lenee beu aldiana lounekhhh, vous méritez Yalneu sougn borom barkel sey bi les seye ❤️" },
+    { name: "A.Fall", text: "Que cette union soit le debut d'un bonheur incroyable ! Que votre foyer soit rempli de mawadda et de rahma ! Que vous soyez des piliers l'un l'autre pour atteindre jannatul firdawsi ! Qu'ALLAH(Swt) vous accorde une descendance pieuse ! Que votre foyer soit craint par sheytan et que votre union soit un exemple positif pour la oumma 🤲🏾. YALLAH nguen motalanter 🤲🏾🫶🏽." },
+    { name: "L'iconnue", text: "Q'allah vous préserve mes viesss ✨❤️" },
+    { name: "Yvonne Turpin", text: "Heureux ménage les Seye 🥹 Foyer fécond , beaucoup de bonheur. Yallah nalen yallah sam 🙏🏾" },
+    { name: "Gnagna❤️", text: "Heureux ménage à vous Yalnalein yallah sam yallah bou kein khadj sen digganté yallah guene deugeureul seuy bi may lein ndiabot bou barkél" },
+    { name: "Chrissyyy", text: "Heureeeeuxx ménages guyzzzz🥺🤍🤍😭Fécond Foyer waayy" },
+    { name: "Anonyme", text: "Qu'Allah vous accorde un mariage remplie de bonheur 🥹 d'amour et vous donne une descendance pieuse 🤍" },
+    { name: "Abdourahmane Mbacke", text: "Félicitations et heureux menage à vous Yallah nalen sunu borom diouboler tei defaral len lou eupp sen ndiort barkep Seydina Mouhamed psl🤲🏾🫶🏾" },
+    { name: "Fatou Toure", text: "Que votre amour soit éternel et votre bonheur sans limites. Qu'Allah bénisse votre union. ❤️" },
+    { name: "Inconnuu", text: "YALLAH NA SEY BI BARKEL ❤️❤️❤️🥹DIAM REK INCH ALLAH" },
+    { name: "Lat Diop❤️", text: "Yalla na yalla motali inshallah 🥺🙏" },
+    { name: "Lat Diop❤️", text: "Que cette nouvelle aventure soit remplie d'amour, de complicité, de patience, de respect et de beaux moments à deux. Qu'Allah bénisse votre union, protège votre foyer et fasse de votre mariage une source de bonheur et de sérénité." },
+    { name: "Isseu gueye", text: "Heureux ménage aux mariés beaucoup de bonheur dans vos vies" },
+    { name: "Soeur Amour", text: "Qu'Allah vous protege , vous préserve et mette la Baraka dans votre union ❤️❤️ Je suis tellement contente pour vous Yalna yallah barkel leppp ❤️" },
+    { name: "Awa Seye", text: "Toutes mes félicitations pour ton mariage ! ❤️🥹 Je te souhaite une vie remplie d'amour, de bonheur, de complicité et de bénédictions. Que Dieu bénisse votre union, protège votre foyer et fasse grandir votre amour chaque jour. Qu'Allah vous accorde une longue et belle vie ensemble. Je suis tellement heureuse pour toi. ❤️❤️❤️" },
+    { name: "Adji Rokhaya Thiao", text: "Enfin marié ! 💍✨ Tellement heureux pour toi mon ami, tout mon bonheur à vous deux ! 🎉❤️ yalla naniou si yeg ak Diam 🙈" },
+    { name: "BABZO", text: "Je suis trooop contente pour mon frere, vraiment yalnalen YaAllah diouboleh mousseul len si tiat ak lamigne. May Allah bless your union, protect your love and always keep you together. You both deserve all the happiness in the world. ❤️ Lovee youu la miff🫶🏾🫶🏾" },
+    { name: "Thioro Chimere", text: "Félicitations trop fière de toii . Seuy bou Barkel ndiabott bou barkell inchallah 🎉❤️" },
+    { name: "Khadijaa Camara", text: "félicitations à vous mariage ! Que Dieu bénisse votre union, remplisse votre foyer d'amour, de bonheur et de paix. Beaucoup de bonheur à vous deux ! ❤️💍" },
+    { name: "Noungou Thiao", text: "Je suis tellement heureuse pour vous q'allah vous préserve inshallah ❤️🙏" },
+    { name: "Maman ndiaye", text: "Vous êtes tellement beau ensemble, je vous souhaite tout le bonheur du monde, DIAM , SOUTOUREU AKK MBEUKTÉ ❤️" },
+    { name: "Fatyma D", text: "Trop contente pour toi mon ami mon frere de cirut yalna yallah barkel lep inchallah 💕🥹❤️🤲🏾🤲🏾" },
+    { name: "Adja F. N Seck", text: "Qu'Allah bénisse votre union, fasse grandir votre amour chaque jour et vous accorde une vie remplie de joie et de bonheur ,sois heureuse dans ta nouvelle vie Maty🩷🩷🩷🩷🥹" },
+    { name: "Bassine gueye", text: "Tellement contente pour vous 😍 qu'Allah vous combleee de bonheur! #MatyMooySeye ❤️" },
+    { name: "Sosso", text: "Je suis si heureuse pour mon grand frère. Que cette Union soit toujours sous la lumière et les bénédictions d' الله par qui tout vit et subsiste. Félicitations les Seye !!" },
+    { name: "Maeva N", text: "Felicitations les Seyes, yalna seuy bi barkel 🤩❤️❤️" },
+    { name: "Irma", text: "Congratulations ! Tres fier et trop content pour toi Alioune. Yallah na seuy bi barkei in'sha'Allah. Que Dieu vous bénisse et vous protège. Que cette union soit remplie de bonheur, de rires et d'amour." },
+    { name: "Souleymane Latyr", text: "Les plus beauuuxxxxx 🥺🥺 Felicitations les Seye ❤️" },
+    { name: "Fatou Kiné Ba", text: "Félicitations petit frère. Tellement heureuse pour toi. Beaucoup de bonheur à vous deux❤️🙏🏾. ✨✨✨✨" },
+    { name: "Ndeye Fatou", text: "Congratulations Alioune ! Je suis super content pour toi. Je prie que Dieu bénisse votre union, et qu'il soit au centre du foyer. Que du bonheur inshallah 🙏🏾 Jettes la fleur à Daouda stp😂 Heureux ménage mon frère 🎊" },
+    { name: "John Robert", text: "Mabrouk pour votre mariage 🤍 Qu'Allah mette énormément de baraka dans votre union, qu'Il vous accorde une vie remplie d'amour, de bonheur, de patience et de rahma. Qu'Il vous protège du mauvais œil et fasse de votre foyer un endroit rempli de paix et de bénédictions." },
+    { name: "Fatou K. Thiao", text: "Congratulations to you both! May الله bless your union, protect you from all harm, and fill your marriage with endless love, happiness, peace and barakah. May you always find comfort in one another. Allahumma Ameen♥️ All love!" },
+    { name: "Bineta", text: "Que votre maison soit remplie de rires, votre table de partage et vos cœurs de tendresse. Que vous sachiez toujours vous écouter, vous encourager, et marcher côte à côte avec paix et amour." },
+    { name: "Oumy Cherif", text: "J'espère que séne seuy dina yague jusqu'à crée une famille comme on l'est tousse ici inchalaa❤️" },
+    { name: "Anonyme", text: "Felicitationssss bonheur a vousss❤️❤️❤️😭" },
+    { name: "Cheikh T.", text: "Super heureux pour toi mon ami! Plein de bonheur, de réussite pour vous deux et des petits marmots à vos images ! Yalneu seuy bii barkel broski 💯❤️" },
+    { name: "Seydina M D", text: "Qu' الله Swt vous garde et vous comble de bonheur Insha'الله ! Que du bonheur aux mariés" }
+  ],
+
+  names: [
+    "Lionel FAYE","Mamadou Cisko","Ahmadou❤️🫧","ADD","Dkh","Anonyme","Pape Sidy N",
+    "Liliiiiiiiiiii💞","Awa Samb","Ndeye Thiaba","Maimouna Koné","Rokhaya Ndiaye","Mahamat",
+    "ALIA SY","Yankhoba","Imbaye","Laliaaa S. 💕","Princesse Diana🌸","𝐴𝑛𝑡𝑎💞","Bienette gueye",
+    "Omar","A.T.B","Salomon diop ❤️","Zahra","Isseu gueye","Awa Seye","Adji Rokhaya Thiao",
+    "Bamba Mboup","Adja F.N.Seck","Souleymane Latyr","Bamba diagne","Bineta","Abdou fatah","Samba Sall"
+  ],
+
+  verse: {
+    arabic: "وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً",
+    fr: "« Et parmi Ses signes, Il a créé de vous, pour vous, des épouses pour que vous viviez en tranquillité avec elles, et Il a mis entre vous de l'affection et de la bonté. »",
+    ref: "Sourate Ar-Rûm (30), verset 21"
+  },
+
+  outro: "Tout a commencé par « Il faut que vous vous parliez ». Aujourd'hui, c'est « pour la vie »."
+};
+
+/* ===================== RENDER ===================== */
+const $ = (id) => document.getElementById(id);
+
+$("sealMono").textContent = SITE.couple.monogram;
+$("footMono").textContent = SITE.couple.monogram;
+$("bismillah").textContent = SITE.bismillah;
+$("families").textContent = SITE.families;
+$("name1").textContent = SITE.couple.name1;
+$("name2").textContent = SITE.couple.name2;
+$("dateLabel").innerHTML = SITE.dateLabel;
+$("verseArabic").textContent = SITE.verse.arabic;
+$("verseFr").textContent = SITE.verse.fr;
+$("verseRef").textContent = SITE.verse.ref;
+$("outro").textContent = SITE.outro;
+document.title = SITE.couple.name1 + " et " + SITE.couple.name2 + " — Mariage";
+
+// Story timeline
+$("timeline").innerHTML = SITE.story.map((c, i) =>
+  `<div class="chapter reveal ${['','d1','d2','d3'][i] || ''}">
+     <div class="dot"></div>
+     <h3>${c.title}</h3>
+     <p>${c.text}</p>
+   </div>`).join("");
+
+// Poem
+$("poemText").innerHTML = SITE.poemLines.map(l => `${l}<br>`).join("")
+  + `<span class="sig">${SITE.poemSignature}</span>`;
+$("tale").textContent = SITE.tale;
+
+// Messages
+$("msgGrid").innerHTML = SITE.messages.map((m, i) =>
+  `<div class="msg reveal ${['','d1','d2'][i % 3]}">
+     <p>${m.text}</p>
+     <div class="who">${m.name}</div>
+   </div>`).join("");
+
+// Names
+$("namesGrid").innerHTML = SITE.names.map(n => `<span>${n}</span>`).join("");
+
+// Days since married
+(function(){
+  const wd = new Date(SITE.weddingDate + "T00:00:00");
+  const days = Math.max(0, Math.floor((Date.now() - wd.getTime()) / 86400000));
+  const w = (n) => n === 0 || n === 1 ? "jour" : "jours";
+  $("daysSince").textContent = `Mariés depuis ${days} ${w(days)}`;
+})();
+
+/* ===================== SEAL OPEN ===================== */
+function openInvitation(){
+  if (document.body.classList.contains("opened")) return;
+  document.body.classList.remove("locked");
+  document.body.classList.add("opened");
+  document.getElementById("cover").classList.add("opened");
+  // stagger hero reveals once opened
+  requestAnimationFrame(() => {
+    document.querySelectorAll(".hero .reveal").forEach((el, i) => {
+      setTimeout(() => el.classList.add("in"), 150 + i * 160);
+    });
+    setTimeout(() => observePage(), 400);
+  });
+}
+const cover = document.getElementById("cover");
+cover.addEventListener("click", openInvitation);
+cover.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openInvitation(); } });
+
+/* ===================== SCROLL REVEAL ===================== */
+let observer;
+function observePage(){
+  if (observer) return;
+  observer = new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); observer.unobserve(en.target); } });
+  }, { threshold: 0.14 });
+  document.querySelectorAll(".reveal:not(.in)").forEach((el) => observer.observe(el));
+}
+document.addEventListener("DOMContentLoaded", () => {
+  // pre-observing is fine; reveals stay hidden behind the cover until it lifts
+  observePage();
+});
+</script>
+</body>
+</html>

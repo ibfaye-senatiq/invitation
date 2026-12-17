@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Fadel &amp; Fatou Bintou · 9 janvier 2027</title>
-  <meta name="description" content="Fadel et Fatou Bintou ont la joie de vous inviter à leur union, le samedi 9 janvier 2027 à la Maison Madera, Almadies, Dakar.">
+  <title>Fadel &amp; Fatou Binetou · 9 janvier 2027</title>
+  <meta name="description" content="Fadel et Fatou Binetou ont la joie de vous inviter à leur union, le samedi 9 janvier 2027 à la Maison Madera, Yoff, Dakar.">
   <meta name="theme-color" content="#f6efe4">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Fadel &amp; Fatou Bintou">
+  <meta property="og:site_name" content="Fadel &amp; Fatou Binetou">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:url" content="https://ibfaye-senatiq.github.io/invitation/">
-  <meta property="og:title" content="Fadel &amp; Fatou Bintou · 9 janvier 2027">
-  <meta property="og:description" content="Une belle histoire commence… Nous avons la joie de vous inviter à notre union. Samedi 9 janvier 2027, Maison Madera, Almadies, Dakar.">
+  <meta property="og:title" content="Fadel &amp; Fatou Binetou · 9 janvier 2027">
+  <meta property="og:description" content="Une belle histoire commence… Nous avons la joie de vous inviter à notre union. Samedi 9 janvier 2027, Maison Madera, Yoff, Dakar.">
   <meta property="og:image" content="https://ibfaye-senatiq.github.io/invitation/assets/apercu.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Fadel &amp; Fatou Bintou — 9 janvier 2027">
+  <meta property="og:image:alt" content="Fadel &amp; Fatou Binetou — 9 janvier 2027">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="robots" content="noindex">
 
@@ -28,10 +28,10 @@
 
   <!-- ============ ÉCRAN DE CHARGEMENT ============ -->
   <div class="chargeur" id="chargeur" aria-hidden="true">
-    <span class="monogramme">I<span>&amp;</span>F</span>
+    <span class="monogramme">F<span>&amp;</span>F</span>
   </div>
 
-  <!-- ============ 1 · L'ENVELOPPE ============ -->
+  <!-- ============ 0 · L'ENVELOPPE ============ -->
   <section class="intro" id="intro" aria-label="Ouvrir l’invitation">
     <img class="filigrane coin tl" src="assets/filigrane-coin.svg" alt="">
     <img class="filigrane coin br petit" src="assets/filigrane-coin.svg" alt="">
@@ -43,7 +43,6 @@
       <p class="sur-titre">Une invitation pour vous</p>
 
       <div class="enveloppe" id="enveloppe">
-        <!-- dos de l'enveloppe -->
         <svg class="env-fond" viewBox="0 0 320 220" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <linearGradient id="gradFond" x1="0" y1="0" x2=".4" y2="1">
@@ -53,17 +52,15 @@
           <rect width="320" height="220" fill="url(#gradFond)"/>
         </svg>
 
-        <!-- la lettre qui sort -->
         <div class="lettre" id="lettre">
           <div class="lettre-interieur">
             <span class="lettre-nom" data-cfg="prenoms.a">Fadel</span>
             <span class="lettre-amp">&amp;</span>
-            <span class="lettre-nom" data-cfg="prenoms.b">Fatou Bintou</span>
+            <span class="lettre-nom" data-cfg="prenoms.b">Fatou Binetou</span>
             <span class="lettre-date" data-cfg="dateCourte">9 · 1 · 2027</span>
           </div>
         </div>
 
-        <!-- poche avant -->
         <svg class="env-poche" viewBox="0 0 320 220" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <linearGradient id="gradPliG" x1="0" y1="0" x2="1" y2="1">
@@ -83,7 +80,6 @@
           <path d="M0 220 L160 110 L320 220" fill="none" stroke="#b58f55" stroke-opacity=".22" stroke-width=".8"/>
         </svg>
 
-        <!-- rabat (deux faces pour l'animation 3D) -->
         <div class="rabat" id="rabat">
           <div class="rabat-face">
             <svg viewBox="0 0 320 112" preserveAspectRatio="none" aria-hidden="true">
@@ -104,13 +100,12 @@
           </div>
         </div>
 
-        <!-- sceau de cire -->
         <div class="sceau-zone">
-          <button class="sceau" id="sceau" type="button" aria-label="Ouvrir l’invitation">
+          <button class="sceau" id="sceau" type="button" aria-label="Briser le sceau et ouvrir l’invitation">
             <img class="sceau-entier" src="assets/sceau.svg" alt="">
             <img class="sceau-moitie sceau-gauche" src="assets/sceau.svg" alt="">
             <img class="sceau-moitie sceau-droite" src="assets/sceau.svg" alt="">
-            <span class="sceau-monogramme" aria-hidden="true">I<b>&amp;</b>F</span>
+            <span class="sceau-monogramme" aria-hidden="true">F<b>&amp;</b>F</span>
           </button>
         </div>
       </div>
@@ -121,47 +116,69 @@
 
   <!-- ============ LE SITE ============ -->
   <div class="site" id="site" aria-hidden="true">
+    <!-- Barre de progression -->
     <div class="progression" aria-hidden="true"><i id="progression-barre"></i></div>
 
-    <button class="bouton-menu" id="bouton-menu" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
-      <span></span><span></span><span></span>
-    </button>
-
-    <nav class="menu" id="menu" aria-label="Sommaire">
-      <div class="monogramme monogramme-menu" aria-hidden="true">I<span>&amp;</span>F</div>
-      <div class="ornement ornement-clair" aria-hidden="true"><i></i><b></b><i></i></div>
-      <ul>
-        <li><a href="#accueil">Accueil</a></li>
-        <li><a href="#notre-jour">Notre jour</a></li>
-        <li><a href="#programme">Programme</a></li>
-        <li><a href="#localisation">Localisation</a></li>
-        <li><a href="#rsvp">RSVP</a></li>
-      </ul>
-      <p class="menu-date" data-cfg="dateCourte">9 · 1 · 2027</p>
+    <!-- Navigation fixe révélée au défilement -->
+    <nav class="barre-nav" id="barre-nav" aria-label="Sections du site">
+      <div class="barre-nav-interieur">
+        <a class="nav-lien" href="#album">Le mariage</a>
+        <a class="nav-lien" href="#histoire">Histoire</a>
+        <a class="nav-lien" href="#programme">Programme</a>
+        <a class="nav-lien" href="#galerie">Photos</a>
+        <a class="nav-lien" href="#localisation">Lieu</a>
+        <a class="nav-lien" href="#rsvp">RSVP</a>
+        <a class="nav-lien" href="#guestbook">Livre d’or</a>
+        <a class="nav-lien" href="#capsule">Capsule</a>
+        <a class="nav-lien" href="#final">Merci</a>
+      </div>
     </nav>
 
+    <!-- Bouton musique flottant (affiché seulement si config.musique est renseigné) -->
+    <button class="bouton-musique" id="bouton-musique" type="button" aria-label="Activer ou couper la musique" hidden>
+      <svg class="icone-son-on" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9 18V5l12-2v13"/>
+        <circle cx="6" cy="18" r="3"/>
+        <circle cx="18" cy="16" r="3"/>
+      </svg>
+      <svg class="icone-son-off" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9 18V5l12-2v13"/>
+        <circle cx="6" cy="18" r="3"/>
+        <circle cx="18" cy="16" r="3"/>
+        <line x1="3" y1="3" x2="21" y2="21"/>
+      </svg>
+    </button>
+    <audio id="audio-fond" loop preload="none"></audio>
+
     <main id="defilement">
-      <!-- 2 · ACCUEIL -->
-      <section class="panneau" id="accueil">
+      <!-- 1 · HERO / ACCUEIL -->
+      <header class="section section-hero" id="accueil">
         <img class="filigrane coin tl" src="assets/filigrane-coin.svg" alt="">
         <img class="filigrane coin tr petit" src="assets/filigrane-coin.svg" alt="">
+        <img class="gypsophile gyps-hero-tr" src="assets/gypsophile.svg" alt="">
+        <img class="gypsophile gyps-hero-bl" src="assets/gypsophile.svg" alt="">
 
-        <div class="panneau-interieur apparait">
+        <div class="conteneur centre apparait">
           <p class="bismillah" lang="ar" dir="rtl">&#xFDFD;</p>
-          <p class="sur-titre" data-cfg="textes.surTitreAccueil">Une belle histoire commence…</p>
-          <h1 class="noms">
+          <p class="familles" data-cfg="textes.familles">Avec la bénédiction de leurs familles</p>
+
+          <h1 class="noms" id="titre-principal" tabindex="-1">
             <span data-cfg="prenoms.a">Fadel</span>
             <span class="amp">&amp;</span>
-            <span data-cfg="prenoms.b">Fatou Bintou</span>
+            <span data-cfg="prenoms.b">Fatou Binetou</span>
           </h1>
+
           <p class="sur-titre double" data-cfg="textes.sousTitreAccueil">ont la joie de vous inviter<br>à leur union</p>
 
-          <div class="ornement" aria-hidden="true"><i></i><b></b><i></i></div>
+          <!-- Filet ondulé doré -->
+          <svg class="onde-or" viewBox="0 0 220 14" aria-hidden="true">
+            <path d="M2 7 Q 28 1, 55 7 T 110 7 T 165 7 T 218 7" fill="none" stroke="currentColor" stroke-width="1"/>
+          </svg>
 
           <p class="date-maitresse" data-cfg="dateLongue">Samedi 9 janvier 2027</p>
           <p class="sous-titre">
             <span data-cfg="heure">À partir de 16h</span><br>
-            <span data-cfg="lieu.nom">Maison Madera</span> · <span data-cfg="lieu.detail">Almadies, Dakar · Sénégal</span>
+            <span data-cfg="lieu.nom">Maison Madera</span> · <span data-cfg="lieu.detail">Yoff, Dakar · Sénégal</span>
           </p>
 
           <div class="compte-a-rebours" id="compte-a-rebours" aria-live="polite">
@@ -170,42 +187,101 @@
             <div><strong data-cd="m">--</strong><span>minutes</span></div>
           </div>
 
-          <a class="bouton" href="#notre-jour">Découvrir notre jour
+          <a class="bouton" href="#histoire">Découvrir notre histoire
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </div>
+
+        <a class="indice-defilement" href="#album" aria-label="Défiler vers la suite">
+          <span>Défiler</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </a>
+      </header>
+
+      <!-- 2 · NOTRE MARIAGE (ALBUM) -->
+      <section class="section section-papier" id="album">
+        <div class="conteneur centre apparait">
+          <h2 class="titre-section" data-cfg="album.titre">Notre mariage</h2>
+          <div class="ornement" aria-hidden="true"><i></i><b></b><i></i></div>
+          <div class="album-contenu" id="album-contenu"></div>
+        </div>
       </section>
 
-      <!-- 3 · NOTRE JOUR -->
-      <section class="panneau panneau-photo" id="notre-jour">
-        <div class="photo-haut" id="photo-haut" hidden></div>
+      <!-- 3 · NOTRE HISTOIRE (TIMELINE ZIGZAG) -->
+      <section class="section section-encadree" id="histoire">
+        <img class="filigrane coin tl petit" src="assets/filigrane-coin.svg" alt="">
+        <img class="filigrane coin br petit" src="assets/filigrane-coin.svg" alt="">
 
-        <div class="panneau-interieur apparait">
-          <h2>Notre jour</h2>
+        <div class="conteneur centre apparait">
+          <h2 class="titre-section">Notre histoire</h2>
           <div class="ornement" aria-hidden="true"><i></i><b></b><i></i></div>
-          <p class="texte" data-cfg="textes.intro.0">Après un chemin guidé par la foi, le respect et l’amour, nous avons choisi de nous unir devant Allah et nos proches.</p>
-          <p class="texte" data-cfg="textes.intro.1">Nous serions honorés de votre présence pour partager ce moment précieux avec nous.</p>
+          <p class="intro-chapitre" data-cfg="textes.intro.0">Après un chemin guidé par la foi, le respect et l’amour, nous avons choisi de nous unir devant Allah et nos proches.</p>
+          <div class="chronologie" id="chronologie"></div>
+        </div>
+      </section>
+
+      <!-- 4 · INTERLUDE POÉTIQUE (RÉVÉLATION LIGNE PAR LIGNE) -->
+      <section class="section section-interlude" id="interlude" aria-label="Interlude poétique">
+        <div class="conteneur conteneur-etroit centre">
+          <div class="ornement" aria-hidden="true"><i></i><b></b><i></i></div>
+          <div class="strophe" id="strophe"></div>
           <img class="gypsophile gyps-centre" src="assets/gypsophile.svg" alt="">
         </div>
       </section>
 
-      <!-- 4 · PROGRAMME -->
-      <section class="panneau" id="programme">
-        <img class="filigrane coin tl petit" src="assets/filigrane-coin.svg" alt="">
+      <!-- 5 · POUR NOUS DEUX (BÉNÉDICTION & HASHTAGS) -->
+      <section class="section section-papier" id="benediction">
+        <div class="conteneur conteneur-etroit centre apparait">
+          <h2 class="titre-section" data-cfg="benediction.titre">Pour nous deux</h2>
+          <div class="ornement" aria-hidden="true"><i></i><b></b><i></i></div>
+          <div class="benediction-texte" id="benediction-texte"></div>
+          <div class="hashtags" id="hashtags"></div>
+        </div>
+      </section>
 
-        <div class="panneau-interieur apparait">
-          <h2>Le programme</h2>
+      <!-- 6 · LE PROGRAMME -->
+      <section class="section section-encadree" id="programme">
+        <img class="filigrane coin tr petit" src="assets/filigrane-coin.svg" alt="">
+
+        <div class="conteneur conteneur-etroit centre apparait">
+          <p class="sur-titre">Le grand jour</p>
+          <h2 class="titre-section">Le programme</h2>
           <div class="ornement" aria-hidden="true"><i></i><b></b><i></i></div>
           <p class="sous-titre" data-cfg="programme.jour">Samedi 9 janvier 2027</p>
           <ol class="deroule" id="deroule"></ol>
         </div>
       </section>
 
-      <!-- 5 · LOCALISATION -->
-      <section class="panneau" id="localisation">
+      <!-- 7 · NOUS DEUX (GALERIE CARROUSEL + LIGHTBOX) -->
+      <section class="section section-galerie" id="galerie">
+        <div class="conteneur centre apparait">
+          <h2 class="titre-section">Nous deux</h2>
+          <div class="ornement" aria-hidden="true"><i></i><b></b><i></i></div>
+        </div>
 
-        <div class="panneau-interieur apparait">
-          <h2>Localisation</h2>
+        <div class="pellicule-cadre" id="pellicule-cadre">
+          <div class="pellicule-piste" id="pellicule-piste" role="region" aria-label="Galerie de photos du couple"></div>
+        </div>
+
+        <div class="controles-galerie" aria-label="Contrôles de la galerie">
+          <button class="ctrl-rond" id="galerie-prev" type="button" aria-label="Photo précédente">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button class="ctrl-rond" id="galerie-toggle" type="button" aria-label="Arrêter le défilement" aria-pressed="false">
+            <svg class="icone-pause" viewBox="0 0 24 24" aria-hidden="true"><line x1="9" y1="6" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="18"/></svg>
+            <svg class="icone-play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="8,5 19,12 8,19"/></svg>
+          </button>
+          <button class="ctrl-rond" id="galerie-next" type="button" aria-label="Photo suivante">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- 8 · LOCALISATION -->
+      <section class="section section-papier" id="localisation">
+        <div class="conteneur conteneur-etroit centre apparait">
+          <p class="sur-titre">Nous rejoindre</p>
+          <h2 class="titre-section">Localisation</h2>
           <div class="ornement" aria-hidden="true"><i></i><b></b><i></i></div>
 
           <div class="cadre-carte">
@@ -214,23 +290,26 @@
 
           <p class="lieu">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
-            <span><strong data-cfg="lieu.nom">Maison Madera</strong><br><span data-cfg="lieu.detail">Almadies, Dakar · Sénégal</span></span>
+            <span><strong data-cfg="lieu.nom">Maison Madera</strong><br><span data-cfg="lieu.detail">Yoff, Dakar · Sénégal</span></span>
           </p>
 
           <a class="bouton bouton-large" id="itineraire" href="#" target="_blank" rel="noopener">
             Voir l’itinéraire
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>
           </a>
-          <button class="lien-bouton" id="autres-applis" type="button">Ouvrir avec une autre application</button>
+          <div>
+            <button class="lien-bouton" id="autres-applis" type="button">Ouvrir avec une autre application</button>
+          </div>
         </div>
       </section>
 
-      <!-- 6 · RSVP -->
-      <section class="panneau" id="rsvp">
-        <img class="filigrane coin tr petit" src="assets/filigrane-coin.svg" alt="">
+      <!-- 9 · RSVP -->
+      <section class="section section-encadree" id="rsvp">
+        <img class="filigrane coin tl petit" src="assets/filigrane-coin.svg" alt="">
 
-        <div class="panneau-interieur apparait">
-          <h2>RSVP</h2>
+        <div class="conteneur conteneur-etroit centre apparait">
+          <p class="sur-titre">Confirmation</p>
+          <h2 class="titre-section">RSVP</h2>
           <div class="ornement" aria-hidden="true"><i></i><b></b><i></i></div>
           <p class="texte" data-cfg="textes.rsvp">Merci de nous confirmer votre présence<br>afin que nous puissions vous accueillir au mieux.</p>
 
@@ -266,46 +345,129 @@
         </div>
       </section>
 
-      <!-- 7 · VERSET -->
-      <section class="panneau" id="verset">
-        <img class="filigrane coin tl" src="assets/filigrane-coin.svg" alt="">
-        <img class="filigrane coin tr" src="assets/filigrane-coin.svg" alt="">
+      <!-- 10 · LIVRE D'OR (VOS MOTS POUR NOUS) -->
+      <section class="section section-papier" id="guestbook">
+        <div class="conteneur centre apparait">
+          <h2 class="titre-section">Vos mots pour nous</h2>
+          <div class="ornement" aria-hidden="true"><i></i><b></b><i></i></div>
 
-        <div class="panneau-interieur apparait">
-          <div class="ornement" aria-hidden="true"><i></i><b></b><i></i></div>
-          <p class="verset-arabe" lang="ar" dir="rtl" data-cfg="verset.arabe">وَمِنْ آيَاتِهِ</p>
-          <blockquote class="verset" data-cfg="verset.francais">« Et parmi Ses signes… »</blockquote>
-          <p class="verset-ref" data-cfg="verset.reference">Coran 30:21</p>
-          <div class="ornement" aria-hidden="true"><i></i><b></b><i></i></div>
-          <p class="au-revoir" data-cfg="textes.auRevoir">À très bientôt</p>
-          <p class="coeur" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
-          </p>
+          <div class="grille-mots" id="grille-mots"></div>
+
+          <div class="zone-ecrire" id="zone-ecrire">
+            <button class="bouton bouton-contour" id="ouvrir-livre-dor" type="button">Écrire un mot aux mariés</button>
+
+            <form class="form-livre-dor" id="form-livre-dor" hidden novalidate>
+              <div class="champ-pile">
+                <label for="gb-nom">Votre prénom</label>
+                <input type="text" id="gb-nom" name="nom" maxlength="60" placeholder="Ex. Aminata" required>
+              </div>
+              <div class="champ-pile">
+                <div class="label-ligne">
+                  <label for="gb-message">Votre message</label>
+                  <span class="compteur-car" id="gb-compteur">0 / 500</span>
+                </div>
+                <textarea id="gb-message" name="message" rows="4" maxlength="500" placeholder="Laissez un vœu, une prière ou un souvenir…" required></textarea>
+              </div>
+              <p class="statut-form" id="gb-statut" role="status" aria-live="polite"></p>
+              <div class="actions-form">
+                <button class="bouton bouton-large" id="gb-publier" type="submit" disabled>Publier mon mot</button>
+                <button class="lien-bouton" id="gb-annuler" type="button">Annuler</button>
+              </div>
+            </form>
+          </div>
         </div>
       </section>
 
-      <!-- 8 · MERCI -->
-      <section class="panneau panneau-merci" id="merci">
+      <!-- 11 · CAPSULE TEMPORELLE (UN MESSAGE POUR PLUS TARD) -->
+      <section class="section section-encadree" id="capsule">
+        <img class="filigrane coin br petit" src="assets/filigrane-coin.svg" alt="">
 
-        <div class="panneau-interieur apparait">
-          <span class="sceau-merci">
-            <img src="assets/sceau.svg" alt="Sceau">
-            <span class="sceau-monogramme sceau-monogramme-petit" aria-hidden="true">I<b>&amp;</b>F</span>
-          </span>
-          <p class="titre-script">Merci</p>
-          <p class="sur-titre double" data-cfg="textes.remerciement">pour votre présence<br>et vos prières</p>
+        <div class="conteneur centre apparait">
+          <h2 class="titre-section">Un message pour plus tard</h2>
+          <div class="ornement" aria-hidden="true"><i></i><b></b><i></i></div>
+          <p class="sous-titre capsule-intro">Touchez une enveloppe scellée pour découvrir la lettre qu’elle renferme.</p>
+
+          <div class="grille-capsule" id="grille-capsule"></div>
+        </div>
+      </section>
+
+      <!-- 12 · VERSET, CLÔTURE & MERCI -->
+      <section class="section section-finale" id="final">
+        <img class="filigrane coin tl" src="assets/filigrane-coin.svg" alt="">
+        <img class="filigrane coin tr" src="assets/filigrane-coin.svg" alt="">
+
+        <div class="conteneur conteneur-etroit centre apparait">
+          <!-- Bloc A : Verset coranique -->
+          <div class="bloc-verset">
+            <p class="verset-arabe" lang="ar" dir="rtl" data-cfg="verset.arabe">وَمِنْ آيَاتِهِ</p>
+            <blockquote class="verset" data-cfg="verset.francais">« Et parmi Ses signes… »</blockquote>
+            <p class="verset-ref"><span aria-hidden="true">—</span> <span data-cfg="verset.reference">Sourate Ar-Rûm (30), verset 21</span> <span aria-hidden="true">—</span></p>
+          </div>
+
           <div class="ornement" aria-hidden="true"><i></i><b></b><i></i></div>
 
-          <p class="etiquette-contact" data-cfg="textes.contact">Une question ? Écrivez-nous</p>
-          <div class="boutons-wa" id="boutons-wa"></div>
+          <!-- Bloc B : Monogramme & Clôture -->
+          <div class="bloc-merci">
+            <div class="medaillon-final" aria-hidden="true">
+              <span class="sceau-merci">
+                <img src="assets/sceau.svg" alt="">
+                <span class="sceau-monogramme sceau-monogramme-petit">F<b>&amp;</b>F</span>
+              </span>
+            </div>
 
-          <a class="lien-bouton" href="#accueil">Retour à l’accueil</a>
+            <div class="cloture-lignes" id="cloture-lignes"></div>
+
+            <p class="compteur-final" id="compteur-final"></p>
+
+            <p class="texte" data-cfg="textes.remerciement">Merci de faire partie de notre histoire<br>et de nous accompagner par vos prières.</p>
+
+            <div class="partage-zone">
+              <button class="bouton bouton-contour" id="bouton-partager" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+                Partager le lien
+              </button>
+              <p class="statut-partage" id="statut-partage" role="status" aria-live="polite"></p>
+            </div>
+
+            <p class="etiquette-contact" data-cfg="textes.contact">Une question ? Écrivez-nous</p>
+            <div class="boutons-wa" id="boutons-wa"></div>
+          </div>
+
+          <!-- Bloc C : Pied de page minimal -->
+          <footer class="pied-de-page">
+            <a class="lien-bouton" href="#accueil">Retour à l’accueil</a>
+            <p class="pied-monogramme monogramme" aria-hidden="true">F<span>&amp;</span>F</p>
+          </footer>
         </div>
       </section>
     </main>
   </div>
 
-  <!-- Choix de l'application de cartes -->
+  <!-- ============ LIGHTBOX GALERIE ============ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photos du couple" hidden>
+    <div class="lightbox-fond" data-lb-fermer></div>
+    <button class="lb-fermer ctrl-rond" id="lb-fermer" type="button" aria-label="Fermer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+    </button>
+    <button class="lb-nav lb-prev ctrl-rond" id="lb-prev" type="button" aria-label="Précédent">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div class="lb-scene">
+      <img id="lb-image" src="" alt="">
+      <div class="lb-barre">
+        <span class="lb-compteur" id="lb-compteur">Photo 1 sur 10</span>
+        <a class="bouton bouton-contour lb-telecharger" id="lb-telecharger" href="#" download>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Télécharger la photo
+        </a>
+      </div>
+    </div>
+    <button class="lb-nav lb-next ctrl-rond" id="lb-next" type="button" aria-label="Suivant">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+  </div>
+
+  <!-- ============ CHOIX DE L'APPLICATION DE CARTES ============ -->
   <div class="feuille" id="feuille-cartes" hidden>
     <div class="feuille-fond" data-fermer></div>
     <div class="feuille-panneau" role="dialog" aria-modal="true" aria-labelledby="feuille-titre">

@@ -12,21 +12,33 @@
   const mouvementReduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const racine = document.documentElement;
 
-  /* ------------------------------------------------------ utilitaires */
   function valeur(chemin) {
     return chemin.split(".").reduce((o, k) => (o == null ? undefined : o[k]), C);
   }
 
+  function echapper(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function initiales() {
+    return {
+      a: (C.initiales && C.initiales.a) || "F",
+      b: (C.initiales && C.initiales.b) || "F",
+    };
+  }
+
+  /* ------------------------------------------------------ hydratation */
   function hydrater() {
-    // Textes simples (les valeurs de config.js sont de confiance : <br> autorisé)
     $$("[data-cfg]").forEach((el) => {
       const v = valeur(el.dataset.cfg);
       if (typeof v === "string" && v.length) el.innerHTML = v;
     });
 
-    // Monogramme + sceau
-    const ia = (C.initiales && C.initiales.a) || "I";
-    const ib = (C.initiales && C.initiales.b) || "F";
+    const { a: ia, b: ib } = initiales();
     document.title = `${C.prenoms.a} & ${C.prenoms.b} · ${C.dateCourte || ""}`.trim();
     const og = $('meta[property="og:title"]');
     if (og) og.setAttribute("content", document.title);
@@ -34,33 +46,73 @@
     $$(".monogramme").forEach((el) => {
       el.innerHTML = `${ia}<span>&amp;</span>${ib}`;
     });
-    const monos = $$(".sceau-monogramme");
-    monos.forEach((el) => {
+    $$(".sceau-monogramme").forEach((el) => {
       el.innerHTML = `${ia}<b>&amp;</b>${ib}`;
     });
+  }
 
-    // Photo facultative de la page « Notre jour ». ?photo=nom.jpg = aperçu sans toucher config.js
-    const apercuPhoto = new URLSearchParams(location.search).get("photo");
-    const fichierPhoto = apercuPhoto || C.photo;
-    if (fichierPhoto) {
-      const zone = $("#photo-haut");
-      if (zone) {
-        const chemin = /^(https?:|\/|assets\/)/.test(fichierPhoto) ? fichierPhoto : `assets/${fichierPhoto}`;
-        // cadrage : "haut" pour un portrait dont le visage est en haut de l'image
-        const cadrages = { haut: "50% 5%", centre: "50% 32%", bas: "50% 72%" };
-        zone.style.setProperty("--cadrage", cadrages[C.photoCadrage] || cadrages.centre);
-        zone.hidden = false;
-        zone.innerHTML = `<img src="${chemin}" alt="${C.prenoms.a} et ${C.prenoms.b}">`;
-        const img = zone.querySelector("img");
-        if (img) {
-          const reveler = () => img.classList.add("chargee");
-          if (img.complete && img.naturalWidth) reveler();
-          else img.addEventListener("load", reveler, { once: true });
-        }
-        // classe de mise en page : le chapitre ne passe en « photo en tête » que si l'image existe
-        const panneau = zone.closest(".panneau");
-        if (panneau) panneau.classList.add("avec-photo");
-      }
+  /* ------------------------------------------------------ album */
+  function dessinerAlbum() {
+    const zone = $("#album-contenu");
+    if (!zone) return;
+    const album = C.album || {};
+    const photos = album.photos || [];
+    if (!photos.length) {
+      zone.innerHTML = `<p class="album-vide">${echapper(album.messageVide || "Les photos arrivent bientôt.")}</p>`;
+      return;
+    }
+    zone.innerHTML = `<div class="album-grille">${photos
+      .map(
+        (p, i) => `<div class="album-carte"><img src="${echapper(p.src || p)}" alt="${echapper(
+          p.alt || `Photo du mariage ${i + 1}`
+        )}" loading="lazy"></div>`
+      )
+      .join("")}</div>`;
+  }
+
+  /* ------------------------------------------------------ histoire */
+  function dessinerHistoire() {
+    const zone = $("#chronologie");
+    const jalons = C.histoire || [];
+    if (!zone || !jalons.length) return;
+    zone.innerHTML = jalons
+      .map(
+        (j) => `<article class="jalon apparait">
+        <span class="jalon-losange" aria-hidden="true"></span>
+        <div class="jalon-photo">
+          <img src="${echapper(j.photo)}" alt="${echapper(j.titre)}" loading="lazy">
+        </div>
+        <div class="jalon-texte">
+          <h3>${echapper(j.titre)}</h3>
+          <p>${echapper(j.texte)}</p>
+        </div>
+      </article>`
+      )
+      .join("");
+  }
+
+  /* ------------------------------------------------------ interlude */
+  function dessinerInterlude() {
+    const zone = $("#strophe");
+    const lignes = C.interlude || [];
+    if (!zone || !lignes.length) return;
+    zone.innerHTML = lignes
+      .map((l) => `<p class="strophe-ligne">${echapper(l)}</p>`)
+      .join("");
+  }
+
+  /* ------------------------------------------------------ bénédiction */
+  function dessinerBenediction() {
+    const zone = $("#benediction-texte");
+    const tags = $("#hashtags");
+    const b = C.benediction || {};
+    if (zone && b.lignes) {
+      zone.innerHTML =
+        b.lignes.map((l) => `<p>${echapper(l)}</p>`).join("") +
+        (b.signature ? `<p class="benediction-signature">${echapper(b.signature)}</p>` : "");
+    }
+    if (tags && b.hashtags) {
+      tags.innerHTML = b.hashtags.map((h) => `<span>${echapper(h)}</span>`).join("");
     }
   }
 
@@ -83,18 +135,369 @@
       .map(
         (e) => `<li>
         <span class="etape-icone" aria-hidden="true"><svg viewBox="0 0 24 24">${ICONES[e.icone] || ICONES.priere}</svg></span>
-        <span class="etape-heure">${e.heure}</span>
-        <span class="etape-libelle">${e.libelle}</span>
+        <span class="etape-heure">${echapper(e.heure)}</span>
+        <span class="etape-libelle">${echapper(e.libelle)}</span>
       </li>`
       )
       .join("");
+  }
+
+  /* ------------------------------------------------------ galerie + lightbox */
+  function preparerGalerie() {
+    const piste = $("#pellicule-piste");
+    const photos = C.galerie || [];
+    if (!piste || !photos.length) return;
+
+    piste.innerHTML = photos
+      .map(
+        (p, i) => `<button class="galerie-carte" type="button" data-index="${i}" aria-label="Agrandir la photo ${i + 1}">
+        <img src="${echapper(p.src)}" alt="${echapper(p.alt || `Photo ${i + 1}`)}" loading="lazy">
+      </button>`
+      )
+      .join("");
+
+    // Contrôles de défilement
+    const btnPrev = $("#galerie-prev");
+    const btnNext = $("#galerie-next");
+    const btnToggle = $("#galerie-toggle");
+    let enLecture = !mouvementReduit;
+    let survole = false;
+    let minuterieAuto = null;
+
+    function pas() {
+      const carte = piste.querySelector(".galerie-carte");
+      return carte ? carte.offsetWidth + 22 : 280;
+    }
+
+    function avancer(sens) {
+      const maxScroll = piste.scrollWidth - piste.clientWidth;
+      if (maxScroll <= 0) return;
+      if (sens > 0 && piste.scrollLeft >= maxScroll - 8) {
+        piste.scrollTo({ left: 0, behavior: mouvementReduit ? "auto" : "smooth" });
+      } else if (sens < 0 && piste.scrollLeft <= 8) {
+        piste.scrollTo({ left: maxScroll, behavior: mouvementReduit ? "auto" : "smooth" });
+      } else {
+        piste.scrollBy({ left: sens * pas(), behavior: mouvementReduit ? "auto" : "smooth" });
+      }
+    }
+
+    function majBoutonLecture() {
+      if (!btnToggle) return;
+      btnToggle.classList.toggle("en-pause", !enLecture);
+      btnToggle.setAttribute("aria-pressed", String(!enLecture));
+      btnToggle.setAttribute("aria-label", enLecture ? "Arrêter le défilement" : "Reprendre le défilement");
+    }
+
+    function demarrerAuto() {
+      clearInterval(minuterieAuto);
+      if (!enLecture) return;
+      minuterieAuto = setInterval(() => {
+        if (!survole && lightbox && lightbox.hidden) avancer(1);
+      }, 3600);
+    }
+
+    if (btnPrev) btnPrev.addEventListener("click", () => avancer(-1));
+    if (btnNext) btnNext.addEventListener("click", () => avancer(1));
+    if (btnToggle) {
+      btnToggle.addEventListener("click", () => {
+        enLecture = !enLecture;
+        majBoutonLecture();
+        if (enLecture) demarrerAuto();
+        else clearInterval(minuterieAuto);
+      });
+    }
+    piste.addEventListener("mouseenter", () => { survole = true; });
+    piste.addEventListener("mouseleave", () => { survole = false; });
+    piste.addEventListener("touchstart", () => { survole = true; }, { passive: true });
+    piste.addEventListener("touchend", () => { survole = false; }, { passive: true });
+    majBoutonLecture();
+    demarrerAuto();
+
+    // Lightbox
+    const lightbox = $("#lightbox");
+    const lbImg = $("#lb-image");
+    const lbCompteur = $("#lb-compteur");
+    const lbTelecharger = $("#lb-telecharger");
+    const lbFermer = $("#lb-fermer");
+    const lbPrev = $("#lb-prev");
+    const lbNext = $("#lb-next");
+    let indexCourant = 0;
+
+    function afficherPhoto(i) {
+      indexCourant = (i + photos.length) % photos.length;
+      const p = photos[indexCourant];
+      if (lbImg) {
+        lbImg.src = p.src;
+        lbImg.alt = p.alt || `Photo ${indexCourant + 1}`;
+      }
+      if (lbCompteur) lbCompteur.textContent = `Photo ${indexCourant + 1} sur ${photos.length}`;
+      if (lbTelecharger) {
+        lbTelecharger.href = p.src;
+        lbTelecharger.setAttribute("download", p.src.split("/").pop() || `photo-${indexCourant + 1}.jpeg`);
+      }
+    }
+
+    function ouvrirLightbox(i) {
+      if (!lightbox) return;
+      afficherPhoto(i);
+      lightbox.hidden = false;
+      document.body.style.overflow = "hidden";
+      if (lbFermer) lbFermer.focus();
+    }
+
+    function fermerLightbox() {
+      if (!lightbox || lightbox.hidden) return;
+      lightbox.hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    piste.addEventListener("click", (e) => {
+      const btn = e.target.closest(".galerie-carte");
+      if (!btn) return;
+      ouvrirLightbox(Number(btn.dataset.index) || 0);
+    });
+
+    if (lbFermer) lbFermer.addEventListener("click", fermerLightbox);
+    $$("[data-lb-fermer]").forEach((el) => el.addEventListener("click", fermerLightbox));
+    if (lbPrev) lbPrev.addEventListener("click", () => afficherPhoto(indexCourant - 1));
+    if (lbNext) lbNext.addEventListener("click", () => afficherPhoto(indexCourant + 1));
+
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox || lightbox.hidden) return;
+      if (e.key === "Escape") fermerLightbox();
+      else if (e.key === "ArrowLeft") afficherPhoto(indexCourant - 1);
+      else if (e.key === "ArrowRight") afficherPhoto(indexCourant + 1);
+    });
+  }
+
+  /* ------------------------------------------------------ livre d'or */
+  function preparerLivreDor() {
+    const grille = $("#grille-mots");
+    const btnOuvrir = $("#ouvrir-livre-dor");
+    const form = $("#form-livre-dor");
+    const btnAnnuler = $("#gb-annuler");
+    const inputNom = $("#gb-nom");
+    const inputMsg = $("#gb-message");
+    const compteur = $("#gb-compteur");
+    const btnPublier = $("#gb-publier");
+    const statut = $("#gb-statut");
+    if (!grille) return;
+
+    const CLE_STORAGE = "invitation-livre-dor-v1";
+    const inclinaisons = ["-1.1deg", "0.8deg", "-0.6deg", "1deg", "-0.8deg", "0.5deg"];
+
+    function chargerLocaux() {
+      try {
+        const brut = localStorage.getItem(CLE_STORAGE);
+        return brut ? JSON.parse(brut) : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function sauverLocaux(liste) {
+      try {
+        localStorage.setItem(CLE_STORAGE, JSON.stringify(liste));
+      } catch (_) {}
+    }
+
+    function afficherMots() {
+      const locaux = chargerLocaux();
+      const initiaux = (C.livreDor && C.livreDor.messages) || [];
+      const tous = [...locaux, ...initiaux];
+      grille.innerHTML = tous
+        .map(
+          (m, i) => `<article class="carte-mot" style="--inclinaison: ${inclinaisons[i % inclinaisons.length]}">
+          <p>${echapper(m.message)}</p>
+          <div class="carte-mot-auteur">${echapper(m.nom)}</div>
+        </article>`
+        )
+        .join("");
+    }
+
+    afficherMots();
+
+    if (!btnOuvrir || !form) return;
+
+    function majValidation() {
+      const nomOk = (inputNom.value || "").trim().length > 0;
+      const msg = inputMsg.value || "";
+      if (compteur) compteur.textContent = `${msg.length} / 500`;
+      btnPublier.disabled = !(nomOk && msg.trim().length > 0);
+    }
+
+    btnOuvrir.addEventListener("click", () => {
+      btnOuvrir.hidden = true;
+      form.hidden = false;
+      statut.textContent = "";
+      inputNom.focus();
+    });
+
+    if (btnAnnuler) {
+      btnAnnuler.addEventListener("click", () => {
+        form.hidden = true;
+        btnOuvrir.hidden = false;
+        statut.textContent = "";
+      });
+    }
+
+    inputNom.addEventListener("input", majValidation);
+    inputMsg.addEventListener("input", majValidation);
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nom = (inputNom.value || "").trim();
+      const message = (inputMsg.value || "").trim();
+      if (!nom || !message) return;
+
+      btnPublier.disabled = true;
+      statut.textContent = "Publication en cours…";
+
+      const endpoint = C.livreDor && C.livreDor.endpoint;
+      if (endpoint) {
+        try {
+          await fetch(endpoint, {
+            method: "POST",
+            mode: "no-cors",
+            body: new URLSearchParams({ nom, message }),
+          });
+        } catch (_) {
+          statut.textContent = "Enregistré localement (connexion indisponible).";
+        }
+      }
+
+      const locaux = chargerLocaux();
+      locaux.unshift({ nom, message });
+      sauverLocaux(locaux);
+      afficherMots();
+
+      form.reset();
+      majValidation();
+      statut.textContent = "Merci ! Votre mot a bien été ajouté au livre d’or.";
+      setTimeout(() => {
+        form.hidden = true;
+        btnOuvrir.hidden = false;
+      }, 1500);
+    });
+  }
+
+  /* ------------------------------------------------------ capsule temporelle */
+  function dessinerCapsule() {
+    const grille = $("#grille-capsule");
+    const lettres = C.capsule || [];
+    if (!grille || !lettres.length) return;
+    const { a: ia, b: ib } = initiales();
+
+    grille.innerHTML = lettres
+      .map(
+        (l, i) => `<div class="capsule-item" data-capsule="${i}">
+        <button class="capsule-bouton" type="button" aria-expanded="false" aria-label="Ouvrir la lettre de ${echapper(l.nom)}">
+          <div class="capsule-enveloppe">
+            <div class="capsule-rabat">
+              <svg viewBox="0 0 320 118" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 0 H320 L160 116 Z" fill="#f7eee0"/>
+                <path d="M0 0 L160 116 L320 0" fill="none" stroke="#b58f55" stroke-opacity=".55" stroke-width="1.2"/>
+              </svg>
+            </div>
+            <div class="capsule-poche">
+              <svg viewBox="0 0 320 210" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 0 L160 105 L0 210 Z" fill="#f3e7d5"/>
+                <path d="M320 0 L160 105 L320 210 Z" fill="#f3e7d5"/>
+                <path d="M0 210 L160 105 L320 210 Z" fill="#fbf5ea"/>
+                <path d="M0 210 L160 105 L320 210" fill="none" stroke="#b58f55" stroke-opacity=".32" stroke-width="1"/>
+              </svg>
+            </div>
+            <span class="capsule-sceau" aria-hidden="true">
+              <img src="assets/sceau.svg" alt="">
+              <span class="sceau-monogramme">${ia}<b>&amp;</b>${ib}</span>
+            </span>
+          </div>
+          <span class="capsule-nom">${echapper(l.nom)}</span>
+        </button>
+        <div class="capsule-lettre" aria-hidden="true">
+          <div class="capsule-lettre-interieur">
+            <div class="capsule-lettre-carte">
+              <p>${echapper(l.message)}</p>
+              <div class="capsule-lettre-sig">${echapper(l.nom)}</div>
+            </div>
+          </div>
+        </div>
+      </div>`
+      )
+      .join("");
+
+    grille.addEventListener("click", (e) => {
+      const btn = e.target.closest(".capsule-bouton");
+      if (!btn) return;
+      const item = btn.closest(".capsule-item");
+      const lettre = item.querySelector(".capsule-lettre");
+      const ouverte = item.classList.toggle("ouverte");
+      btn.setAttribute("aria-expanded", String(ouverte));
+      if (lettre) lettre.setAttribute("aria-hidden", String(!ouverte));
+    });
+  }
+
+  /* ------------------------------------------------------ clôture & partage */
+  function preparerCloture() {
+    const zone = $("#cloture-lignes");
+    const lignes = (C.textes && C.textes.cloture) || [];
+    if (zone && lignes.length) {
+      zone.innerHTML = lignes.map((l) => `<p>${echapper(l)}</p>`).join("");
+    }
+
+    const btnPartager = $("#bouton-partager");
+    const statut = $("#statut-partage");
+    if (btnPartager) {
+      btnPartager.addEventListener("click", async () => {
+        const url = window.location.href.split("#")[0];
+        const titre = document.title;
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: titre, url });
+            if (statut) statut.textContent = "Merci d’avoir partagé notre invitation.";
+            return;
+          } catch (_) {}
+        }
+        try {
+          await navigator.clipboard.writeText(url);
+          if (statut) statut.textContent = "Lien copié dans le presse-papiers.";
+        } catch (_) {
+          if (statut) statut.textContent = url;
+        }
+      });
+    }
+  }
+
+  /* ------------------------------------------------------ musique */
+  function preparerMusique() {
+    const btn = $("#bouton-musique");
+    const audio = $("#audio-fond");
+    if (!btn || !audio || !C.musique) return;
+    audio.src = C.musique;
+    btn.hidden = false;
+
+    const maj = () => {
+      const muet = audio.paused;
+      btn.classList.toggle("muet", muet);
+      btn.setAttribute("aria-label", muet ? "Activer la musique" : "Couper la musique");
+    };
+    btn.addEventListener("click", () => {
+      if (audio.paused) audio.play().then(maj).catch(() => {});
+      else {
+        audio.pause();
+        maj();
+      }
+    });
+    maj();
+    window.__demarrerMusique = () => {
+      audio.play().then(maj).catch(() => {});
+    };
   }
 
   /* ------------------------------------------------------ enveloppe */
   const intro = $("#intro");
   const enveloppe = $("#enveloppe");
   const site = $("#site");
-  const defilement = $("#defilement");
   let ouvert = false;
 
   function afficherSite(anime) {
@@ -102,10 +505,15 @@
     racine.classList.remove("verrouille");
     site.removeAttribute("aria-hidden");
     site.classList.add("visible");
-    if (defilement) defilement.scrollTo(0, 0);
-    if (anime) {
+    window.scrollTo(0, 0);
+    if (window.__demarrerMusique && anime) window.__demarrerMusique();
+    if (anime && intro) {
       intro.classList.add("quitte");
-      setTimeout(() => intro.remove(), 1500);
+      setTimeout(() => {
+        intro.remove();
+        const h1 = $("#titre-principal");
+        if (h1) h1.focus({ preventScroll: true });
+      }, 1300);
     } else if (intro) {
       intro.remove();
     }
@@ -117,20 +525,17 @@
     if (navigator.vibrate) navigator.vibrate(16);
 
     const duree = mouvementReduit ? 0.2 : 1;
-    enveloppe.classList.add("brise");            // le sceau se brise
+    enveloppe.classList.add("brise");
     await attendre(520 * duree);
-    enveloppe.classList.add("ouvre");            // le rabat se rabat vers le haut
+    enveloppe.classList.add("ouvre");
     await attendre(780 * duree);
-    enveloppe.classList.add("lettre-sort");      // la lettre glisse hors de l'enveloppe
-    await attendre(1550 * duree);
+    enveloppe.classList.add("lettre-sort");
+    await attendre(1500 * duree);
     afficherSite(true);
   }
 
   const sceau = $("#sceau");
-  if (sceau) {
-    sceau.addEventListener("click", ouvrirEnveloppe);
-  }
-  // ouvrir aussi au clavier / au tap sur l'enveloppe entière
+  if (sceau) sceau.addEventListener("click", ouvrirEnveloppe);
   if (enveloppe) {
     enveloppe.addEventListener("click", (e) => {
       if (e.target.closest("#sceau")) return;
@@ -138,75 +543,127 @@
     });
   }
 
-  /* ------------------------------------------------------ chapitres */
-  const panneaux = $$(".panneau");
-  let observateur = null;
+  /* ------------------------------------------------------ observation & scroll */
+  function observerSections() {
+    const sections = $$(".section");
+    const elements = $$(".apparait");
+    const lignesInterlude = $$(".strophe-ligne");
 
-  function observerPanneaux() {
     if (!("IntersectionObserver" in window)) {
-      panneaux.forEach((p) => p.classList.add("est-visible"));
+      sections.forEach((s) => s.classList.add("est-visible"));
+      elements.forEach((el) => el.classList.add("est-visible"));
+      lignesInterlude.forEach((l) => l.classList.add("illuminee"));
       return;
     }
-    observateur = new IntersectionObserver(
-      (entrees) =>
+
+    const ioSection = new IntersectionObserver(
+      (entrees) => {
         entrees.forEach((e) => {
-          if (e.intersectionRatio >= 0.3) e.target.classList.add("est-visible");
-          else if (!e.isIntersecting) e.target.classList.remove("est-visible");
-        }),
-      { root: defilement, threshold: [0, 0.3] }
+          if (e.isIntersecting) {
+            e.target.classList.add("est-visible");
+            ioSection.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
     );
-    panneaux.forEach((p) => observateur.observe(p));
+    sections.forEach((s) => ioSection.observe(s));
+
+    const ioApparait = new IntersectionObserver(
+      (entrees) => {
+        entrees.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("est-visible");
+            ioApparait.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    elements.forEach((el) => ioApparait.observe(el));
+
+    // Illumination ligne par ligne de l'interlude poétique
+    const ioLigne = new IntersectionObserver(
+      (entrees) => {
+        entrees.forEach((e) => {
+          if (e.isIntersecting) {
+            const idx = lignesInterlude.indexOf(e.target);
+            setTimeout(() => e.target.classList.add("illuminee"), Math.max(0, idx) * 180);
+            ioLigne.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.35 }
+    );
+    lignesInterlude.forEach((l) => ioLigne.observe(l));
   }
 
-  // bouton « Faites défiler » sur tous les chapitres sauf le dernier
-  function ajouterIndices() {
-    const chevron = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-    panneaux.slice(0, -1).forEach((p, i) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "indice-defilement";
-      b.setAttribute("aria-label", "Chapitre suivant");
-      b.innerHTML = `<span>Faites défiler</span>${chevron}`;
-      b.addEventListener("click", () =>
-        panneaux[i + 1].scrollIntoView({ behavior: mouvementReduit ? "auto" : "smooth" })
-      );
-      p.appendChild(b);
-    });
-  }
-
-  /* ------------------------------------------------------ progression */
-  function suivreProgression() {
+  function suivreDefilement() {
     const barre = $("#progression-barre");
-    if (!barre) return;
+    const nav = $("#barre-nav");
+    const hero = $("#accueil");
+    const liens = $$(".nav-lien");
+    const cibles = liens
+      .map((a) => ({ lien: a, section: $(a.getAttribute("href")) }))
+      .filter((x) => x.section);
+
     const maj = () => {
-      const total = defilement.scrollHeight - defilement.clientHeight;
-      barre.style.width = total > 0 ? `${(defilement.scrollTop / total) * 100}%` : "0%";
+      const y = window.scrollY;
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      if (barre) barre.style.width = total > 0 ? `${Math.min(100, (y / total) * 100)}%` : "0%";
+
+      if (nav && hero) {
+        const seuil = hero.offsetHeight * 0.65;
+        nav.classList.toggle("visible", y > seuil);
+      }
+
+      const repere = y + window.innerHeight * 0.35;
+      let courant = null;
+      for (const item of cibles) {
+        if (item.section.offsetTop <= repere) courant = item;
+      }
+      liens.forEach((a) => a.classList.toggle("actif", Boolean(courant && courant.lien === a)));
     };
-    defilement.addEventListener("scroll", maj, { passive: true });
+
+    window.addEventListener("scroll", maj, { passive: true });
     window.addEventListener("resize", maj);
+    maj();
   }
 
   /* ------------------------------------------------------ compte à rebours */
   function compteARebours() {
     const zone = $("#compte-a-rebours");
-    if (!zone || !C.unionLe) return;
+    const final = $("#compteur-final");
+    if (!C.unionLe) return;
     const cible = new Date(C.unionLe).getTime();
 
     const tic = () => {
       const reste = cible - Date.now();
       if (reste <= 0) {
-        zone.classList.add("arrive");
-        zone.textContent = reste > -12 * 3600e3
-          ? "C’est aujourd’hui !"
-          : "Merci d’avoir partagé ce jour avec nous.";
+        const jours = Math.max(0, Math.floor(-reste / 864e5));
+        const mot = jours <= 1 ? "jour" : "jours";
+        const texte = jours === 0 ? "C’est aujourd’hui !" : `Mariés depuis ${jours} ${mot}`;
+        if (zone) {
+          zone.classList.add("arrive");
+          zone.textContent = texte;
+        }
+        if (final) final.textContent = texte;
         return false;
       }
       const j = Math.floor(reste / 864e5);
       const h = Math.floor((reste % 864e5) / 36e5);
       const m = Math.floor((reste % 36e5) / 6e4);
-      zone.querySelector('[data-cd="j"]').textContent = j;
-      zone.querySelector('[data-cd="h"]').textContent = String(h).padStart(2, "0");
-      zone.querySelector('[data-cd="m"]').textContent = String(m).padStart(2, "0");
+      if (zone) {
+        const ej = zone.querySelector('[data-cd="j"]');
+        const eh = zone.querySelector('[data-cd="h"]');
+        const em = zone.querySelector('[data-cd="m"]');
+        if (ej) ej.textContent = j;
+        if (eh) eh.textContent = String(h).padStart(2, "0");
+        if (em) em.textContent = String(m).padStart(2, "0");
+      }
+      if (final) {
+        final.textContent = `Dans ${j} ${j <= 1 ? "jour" : "jours"}`;
+      }
       return true;
     };
     if (tic()) {
@@ -219,7 +676,6 @@
     const lieu = C.lieu || {};
     const co = lieu.coordonnees;
     const destination = co ? `${co.lat},${co.lng}` : lieu.nom || "";
-    // On laisse la virgule non encodée : Plans et Waze la lisent mieux.
     const q = co ? destination : encodeURIComponent(destination);
 
     const liens = {
@@ -235,7 +691,6 @@
     if (a) a.href = liens.apple;
     if (w) w.href = liens.waze;
 
-    // carte intégrée, chargée seulement à l'approche du chapitre
     const carte = $("#carte");
     if (carte && "IntersectionObserver" in window) {
       const io = new IntersectionObserver(
@@ -245,7 +700,7 @@
             io.disconnect();
           }
         },
-        { root: defilement, rootMargin: "600px" }
+        { rootMargin: "500px" }
       );
       io.observe(carte);
     }
@@ -272,7 +727,9 @@
     const autres = $("#autres-applis");
     if (autres) autres.addEventListener("click", ouvrirFeuille);
 
-    window.__fermerFeuille = fermerFeuille;
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") fermerFeuille();
+    });
   }
 
   /* ------------------------------------------------------ WhatsApp */
@@ -289,27 +746,6 @@
       a.setAttribute("aria-label", `Écrire à ${nom} sur WhatsApp`);
       a.append(modele.content.cloneNode(true), document.createTextNode(nom));
       boite.appendChild(a);
-    });
-  }
-
-  /* ------------------------------------------------------ menu */
-  function preparerMenu() {
-    const bouton = $("#bouton-menu");
-    if (!bouton) return;
-    const basculer = (etat) => {
-      document.body.classList.toggle("menu-ouvert", etat);
-      bouton.setAttribute("aria-expanded", String(etat));
-      bouton.setAttribute("aria-label", etat ? "Fermer le menu" : "Ouvrir le menu");
-    };
-    bouton.addEventListener("click", () =>
-      basculer(!document.body.classList.contains("menu-ouvert"))
-    );
-    $$("#menu a").forEach((a) => a.addEventListener("click", () => basculer(false)));
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        basculer(false);
-        if (window.__fermerFeuille) window.__fermerFeuille();
-      }
     });
   }
 
@@ -336,8 +772,8 @@
       if (texte) {
         texte.innerHTML =
           entree.presence === "Présent(e)"
-            ? `Merci ${prenom}, nous avons hâte de vous retrouver le ${C.dateCourte.replace(/ · /g, "/")} !`
-            : `Merci ${prenom} de nous avoir prévenus. Vous serez dans nos cœurs et nos prières.`;
+            ? `Merci ${echapper(prenom)}, nous avons hâte de vous retrouver le ${C.dateCourte.replace(/ · /g, "/")} !`
+            : `Merci ${echapper(prenom)} de nous avoir prévenus. Vous serez dans nos cœurs et nos prières.`;
       }
       form.hidden = true;
       if (confirmation) confirmation.hidden = false;
@@ -364,13 +800,12 @@
         bouton.disabled = true;
         bouton.textContent = "Envoi…";
         try {
-          // "no-cors" : Apps Script ne renvoie pas d'en-tête lisible, mais la ligne est bien ajoutée.
           await fetch(rsvp.endpoint, {
             method: "POST",
             mode: "no-cors",
             body: new URLSearchParams(entree),
           });
-        } catch (err) {
+        } catch (_) {
           bouton.disabled = false;
           bouton.textContent = "Confirmer ma présence";
           erreur.textContent = "L’envoi n’a pas abouti. Vérifiez votre connexion et réessayez.";
@@ -380,7 +815,6 @@
         return;
       }
 
-      // Sans serveur : la réponse part sur WhatsApp.
       if (!numero) {
         erreur.textContent = "Aucun numéro WhatsApp n’est configuré dans config.js.";
         return;
@@ -406,20 +840,26 @@
   /* ------------------------------------------------------ démarrage */
   function demarrer() {
     hydrater();
+    dessinerAlbum();
+    dessinerHistoire();
+    dessinerInterlude();
+    dessinerBenediction();
     dessinerProgramme();
-    observerPanneaux();
-    ajouterIndices();
-    suivreProgression();
+    preparerGalerie();
+    preparerLivreDor();
+    dessinerCapsule();
+    preparerCloture();
+    preparerMusique();
+    observerSections();
+    suivreDefilement();
     compteARebours();
     preparerCartes();
     ajouterContacts();
-    preparerMenu();
     preparerRsvp();
 
     const chargeur = $("#chargeur");
     const images = [
       "assets/filigrane-coin.svg",
-      "assets/filigrane-bordure.svg",
       "assets/gypsophile.svg",
       "assets/sceau.svg",
     ];
@@ -427,33 +867,22 @@
       new Promise((res) => { const i = new Image(); i.onload = i.onerror = res; i.src = src; });
     const polices = document.fonts ? document.fonts.ready : Promise.resolve();
 
-    // Jamais plus de 5 s d'attente, même en connexion lente.
     Promise.race([
       Promise.all([...images.map(precharger), polices]),
-      attendre(5000),
+      attendre(4500),
     ]).then(() => {
       if (chargeur) chargeur.classList.add("cache");
       let dejaVu = false;
       try { dejaVu = !!sessionStorage.getItem("invitation-ouverte"); } catch (_) {}
-      // ?ouvert = raccourci de recette : on saute l'enveloppe (utile pour tester les chapitres).
       const params = new URLSearchParams(location.search);
       const forcer = params.has("ouvert");
       if ((dejaVu || forcer) && intro) {
         ouvert = true;
         afficherSite(false);
-        // ?chapitre=programme = raccourci de recette : on ouvre directement ce chapitre.
         const cible = params.get("chapitre");
         if (cible) {
           const el = document.getElementById(cible);
-          const cadre = document.getElementById("defilement");
-          // scrollTop brut : "scrollIntoView({behavior})" est animé par le scroll-behavior du CSS
-          // et n'aboutit pas dans un rendu headless (ou lève une erreur selon l'implémentation).
-          requestAnimationFrame(() => {
-            if (el && cadre) {
-              cadre.style.scrollBehavior = "auto";
-              cadre.scrollTop = el.offsetTop;
-            }
-          });
+          if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: "auto" }));
         }
       } else if (intro) {
         requestAnimationFrame(() => intro.classList.add("prete"));
