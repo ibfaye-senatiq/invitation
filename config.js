@@ -70,7 +70,8 @@ window.INVITATION = {
         'Chacun reprend ensuite son quotidien. Ils gardent contact, échangent de temps en temps, sans aucune intention amoureuse.',
         'Le destin, lui, semblait avoir d’autres projets.',
       ],
-      photo: 'assets/photo01.jpeg',
+      photo: 'assets/photo21.png',
+      video: 'assets/vid-dakar.mp4'
     },
     {
       titre: 'Juin 2026 — Sans même s’en apercevoir',
@@ -78,7 +79,7 @@ window.INVITATION = {
         'Les conversations deviennent plus fréquentes. Les appels se prolongent. Doucement, ils prennent l’habitude de se raconter leurs journées et de partager leur quotidien malgré la distance.',
         'Ce qui n’était qu’une amitié commence à prendre une autre dimension. Sans l’avoir prémédité, ils deviennent de plus en plus présents dans la vie l’un de l’autre.',
       ],
-      photo: 'assets/photo01.jpeg',
+      photo: 'assets/photo22.jpeg',
     },
     {
       titre: 'Juillet 2026 — L’évidence',
@@ -87,7 +88,7 @@ window.INVITATION = {
         'En juillet, ils officialisent leur relation. Fadel lui propose de l’épouser.',
         'Leur histoire prend alors un nouveau sens : celui d’un amour qui ne souhaite pas simplement se vivre, mais se construire.',
       ],
-      photo: 'assets/photo02-1.jpeg',
+      photo: 'assets/photo23.jpeg',
     },
     {
       titre: 'Août 2026 — Sous le ciel de Marrakech',
@@ -213,7 +214,7 @@ window.INVITATION = {
   /* ---------- Musique d'ambiance (facultatif) ----------
      Déposez un fichier MP3 dans assets/ et indiquez son chemin ici (ex. "assets/musique.mp3").
      Laissez vide pour masquer le bouton musique. */
-  musique: 'assets/sound.ogg',
+  musique: 'assets/invitation_sound.mp3',
 
   /* ---------- Photo principale (facultatif) ---------- */
   photo: 'diop_couple.jpeg',

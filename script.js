@@ -75,14 +75,20 @@
     const zone = $("#chronologie");
     const jalons = C.histoire || [];
     if (!zone || !jalons.length) return;
+    const estVideo = (src) => /\.(mp4|webm|mov|m4v)(\?|$)/i.test(String(src || ""));
     zone.innerHTML = jalons
       .map((j) => {
         const blocs = Array.isArray(j.texte) ? j.texte : [j.texte];
         const paragraphes = blocs.map((t) => `<p>${echapper(t)}</p>`).join("");
+        const videoSrc = j.video || (estVideo(j.photo) ? j.photo : "");
+        const poster = j.video && j.photo && !estVideo(j.photo) ? ` poster="${echapper(j.photo)}"` : "";
+        const media = videoSrc
+          ? `<video src="${echapper(videoSrc)}"${poster} controls playsinline preload="metadata"></video>`
+          : `<img src="${echapper(j.photo)}" alt="${echapper(j.titre)}" loading="lazy">`;
         return `<article class="jalon apparait">
         <span class="jalon-losange" aria-hidden="true"></span>
         <div class="jalon-photo">
-          <img src="${echapper(j.photo)}" alt="${echapper(j.titre)}" loading="lazy">
+          ${media}
         </div>
         <div class="jalon-texte">
           <h3>${echapper(j.titre)}</h3>
