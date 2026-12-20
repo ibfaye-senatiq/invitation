@@ -126,7 +126,7 @@ window.INVITATION = {
       'et un amour grandissant au fil des années.',
     ],
     signature: 'Yalna Seuy Bi Barkél.',
-    hashtags: ['#FD²', '#LinguérouBuurBi', '#7Janvier2027'],
+    hashtags: ['#FD²', '#LinguérouBuurBi', '#LinguérouLébouBi', '#7Janvier2027'],
   },
 
   /* ---------- Le programme ----------
