@@ -6,7 +6,7 @@
    ============================================================= */
 window.INVITATION = {
   /* ---------- Les mariés ---------- */
-  prenoms: { a: 'Mouhamed Fadel', b: 'Fatou Binetou' },
+  prenoms: { a: 'Fadel', b: 'Fabi' },
   // Initiales utilisées dans le monogramme, le sceau et les enveloppes.
   initiales: { a: 'F', b: 'F' },
 
@@ -142,21 +142,21 @@ window.INVITATION = {
 
   /* ---------- Galerie « Nous deux » ---------- */
   galerie: [
-    { src: 'assets/diop_couple.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 1' },
-    { src: 'assets/photo6.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 3' },
-    { src: 'assets/photo7.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 4' },
-    { src: 'assets/photo8.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 5' },
-    { src: 'assets/photo9.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 6' },
-    { src: 'assets/photo10.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 7' },
-    { src: 'assets/photo11.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 8' },
-    { src: 'assets/photo12.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 9' },
-    { src: 'assets/photo5.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 2' },
-    { src: 'assets/photo13.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 10' },
-    { src: 'assets/photo14.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 11' },
-    { src: 'assets/photo18.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 12' },
-    { src: 'assets/photo19.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 13' },
-    { src: 'assets/photo13.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 14' },
-    { src: 'assets/photo20.png', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 15' },
+    { src: 'assets/diop_couple.jpeg', alt: 'Fadel et Fabi — portrait 1' },
+    { src: 'assets/photo6.jpeg', alt: 'Fadel et Fabi — portrait 3' },
+    { src: 'assets/photo7.jpeg', alt: 'Fadel et Fabi — portrait 4' },
+    { src: 'assets/photo8.jpeg', alt: 'Fadel et Fabi — portrait 5' },
+    { src: 'assets/photo9.jpeg', alt: 'Fadel et Fabi — portrait 6' },
+    { src: 'assets/photo10.jpeg', alt: 'Fadel et Fabi — portrait 7' },
+    { src: 'assets/photo11.jpeg', alt: 'Fadel et Fabi — portrait 8' },
+    { src: 'assets/photo12.jpeg', alt: 'Fadel et Fabi — portrait 9' },
+    { src: 'assets/photo5.jpeg', alt: 'Fadel et Fabi — portrait 2' },
+    { src: 'assets/photo13.jpeg', alt: 'Fadel et Fabi — portrait 10' },
+    { src: 'assets/photo14.jpeg', alt: 'Fadel et Fabi — portrait 11' },
+    { src: 'assets/photo18.jpeg', alt: 'Fadel et Fabi — portrait 12' },
+    { src: 'assets/photo19.jpeg', alt: 'Fadel et Fabi — portrait 13' },
+    { src: 'assets/photo13.jpeg', alt: 'Fadel et Fabi — portrait 14' },
+    { src: 'assets/photo20.png', alt: 'Fadel et Fabi — portrait 15' },
   ],
 
   /* ---------- Livre d'or « Vos mots pour nous » ----------
@@ -206,8 +206,8 @@ window.INVITATION = {
 
   /* ---------- Contacts (section « Merci ») ---------- */
   contacts: [
-    { nom: 'Mouhamed Fadel', numero: '+221775555555' },
-    { nom: 'Fatou Binetou', numero: '+14185555555' },
+    { nom: 'Fadel', numero: '+221775555555' },
+    { nom: 'Fabi', numero: '+14185555555' },
   ],
 
   /* ---------- Musique d'ambiance (facultatif) ----------
