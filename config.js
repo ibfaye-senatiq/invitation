@@ -56,51 +56,76 @@ window.INVITATION = {
   /* ---------- Timeline « Notre histoire » ---------- */
   histoire: [
     {
-      titre: 'Le Puzzle de nos vie',
-      texte:
-        'Tout a commencé simplement, comme les plus belles histoires : un regard, un sourire, et cette douce impression que quelque chose d’unique venait de naître.',
-      photo: 'assets/photo1.jpeg',
+      titre: '2015 - La première pièce',
+      texte: [
+        'C’est en 2015 que leurs chemins se croisent pour la première fois. Une rencontre parmi tant d’autres, une amitié, puis la vie qui suit son cours',
+        'À cette époque, rien ne laissait présager la suite. Pourtant, la première pièce de leur histoire venait d’être posée.',
+      ],
+      photo: 'assets/photo00.jpeg',
     },
     {
-      titre: 'Le déclic',
-      texte:
-        'De fil en aiguille, les discussions sont devenues des évidences, les instants partagés des repères. Entre respect, rires et confiance, nos cœurs se sont choisis.',
+      titre: '2025 — Les retrouvailles',
+      texte: [
+        'Dix ans plus tard, ils se retrouvent à Dakar. Quelques sorties, des moments de complicité, des discussions entre amis. Avant le retour de Fabi au Canada, Fadel vient lui dire au revoir à l’aéroport.',
+        'Chacun reprend ensuite son quotidien. Ils gardent contact, échangent de temps en temps, sans aucune intention amoureuse.',
+        'Le destin, lui, semblait avoir d’autres projets.',
+      ],
       photo: 'assets/photo01.jpeg',
     },
     {
-      titre: 'L’évidence',
-      texte:
-        'Guidés par la foi et soutenus par l’amour de nos familles, nous avons appris à avancer main dans la main, avec patience, tendresse et sérénité.',
+      titre: 'Juin 2026 — Sans même s’en apercevoir',
+      texte: [
+        'Les conversations deviennent plus fréquentes. Les appels se prolongent. Doucement, ils prennent l’habitude de se raconter leurs journées et de partager leur quotidien malgré la distance.',
+        'Ce qui n’était qu’une amitié commence à prendre une autre dimension. Sans l’avoir prémédité, ils deviennent de plus en plus présents dans la vie l’un de l’autre.',
+      ],
+      photo: 'assets/photo01.jpeg',
+    },
+    {
+      titre: 'Juillet 2026 — L’évidence',
+      texte: [
+        'Il aura fallu onze ans pour que leur histoire d’amour commence, mais seulement quelques semaines pour qu’ils décident de lui donner un avenir.',
+        'En juillet, ils officialisent leur relation. Fadel lui propose de l’épouser.',
+        'Leur histoire prend alors un nouveau sens : celui d’un amour qui ne souhaite pas simplement se vivre, mais se construire.',
+      ],
       photo: 'assets/photo02-1.jpeg',
     },
     {
-      titre: 'Pour la vie',
-      texte:
-        'Aujourd’hui, nous ouvrons ensemble le plus beau des chapitres. Nous avons hâte de célébrer cette union devant Allah et entourés de ceux qui nous sont chers.',
+      titre: 'Août 2026 — Sous le ciel de Marrakech',
+      texte: [
+        'C’est au Maroc qu’ils se retrouvent, cette fois-ci en amoureux.',
+        'Les voix au téléphone laissent place aux regards, les mots aux gestes et les projets à de véritables souvenirs.',
+        'Marrakech devient le témoin d’un nouveau chapitre de leur histoire, celui de leurs premières retrouvailles en tant que couple.',
+      ],
       photo: 'assets/photo04.jpeg',
     },
   ],
 
   /* ---------- Interlude poétique ---------- */
-  interlude: [
-    'Il était une fois deux cœurs guidés par la grâce.',
-    'Un chemin tracé avec patience, douceur et sincérité.',
-    'Des sourires échangés, des prières partagées en silence.',
-    'Puis cette certitude paisible que l’avenir s’écrirait à deux.',
-    'Désormais, chaque jour est une promesse : celle de marcher ensemble.',
-  ],
+  interlude: {
+    titre: 'Tout était déjà écrit...',
+    lignes: [
+      'Il était une fois deux âmes qui se connaissaient sans savoir ce qu’elles deviendraient l’une pour l’autre.',
+      '- Une rencontre en 2015.',
+      '- Des retrouvailles en 2025.',
+      '- Un amour inattendu en 2026.',
+      '- Une union en 2027.',
+      'Onze années pour que les pièces se rejoignent, quelques semaines pour que tout devienne une évidence, et toute une vie pour s’aimer.',
+      'Ils ignoraient ce que le destin leur réservait. Mais Allah savait.',
+    ],
+  },
 
   /* ---------- Bénédiction & hashtags ---------- */
+
   benediction: {
-    titre: 'Pour nous deux',
+    titre: 'Pour la vie et au-delà...',
     lignes: [
-      'Que notre maison soit un refuge de paix et de douceur,',
-      'que la patience et la tendresse éclairent chacun de nos pas,',
-      'que la baraka accompagne nos rires comme nos silences,',
-      'et que notre amour grandisse au fil des années :',
+      'Qu’Allah mette la baraka dans notre union,',
+      'la douceur dans nos paroles,',
+      'la complicité dans notre quotidien,',
+      'et un amour grandissant au fil des années.',
     ],
     signature: 'Yalna Seuy Bi Barkél.',
-    hashtags: ['#Mouhamed FadelEtFatouBinetou', '#7Janvier2027'],
+    hashtags: ['#FD²', '#LinguérouBuurBi', '#7Janvier2027'],
   },
 
   /* ---------- Le programme ----------
@@ -118,7 +143,6 @@ window.INVITATION = {
   /* ---------- Galerie « Nous deux » ---------- */
   galerie: [
     { src: 'assets/diop_couple.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 1' },
-    { src: 'assets/photo5.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 2' },
     { src: 'assets/photo6.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 3' },
     { src: 'assets/photo7.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 4' },
     { src: 'assets/photo8.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 5' },
@@ -126,31 +150,21 @@ window.INVITATION = {
     { src: 'assets/photo10.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 7' },
     { src: 'assets/photo11.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 8' },
     { src: 'assets/photo12.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 9' },
+    { src: 'assets/photo5.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 2' },
     { src: 'assets/photo13.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 10' },
+    { src: 'assets/photo14.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 11' },
+    { src: 'assets/photo18.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 12' },
+    { src: 'assets/photo19.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 13' },
+    { src: 'assets/photo13.jpeg', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 14' },
+    { src: 'assets/photo20.png', alt: 'Mouhamed Fadel et Fatou Binetou — portrait 15' },
   ],
 
   /* ---------- Livre d'or « Vos mots pour nous » ----------
      Les nouveaux messages publiés sur le site sont enregistrés localement
      dans le navigateur (ou envoyés vers endpoint si configuré). */
   livreDor: {
-    endpoint: '',
-    messages: [
-      {
-        nom: 'La famille',
-        message:
-          'Qu’Allah bénisse votre union, protège votre foyer et remplisse vos vies de paix, de tendresse et de baraka.',
-      },
-      {
-        nom: 'Un proche',
-        message:
-          'Tellement heureux de célébrer ce grand jour avec vous. Que votre amour demeure une source de sérénité et de lumière.',
-      },
-      {
-        nom: 'Vos amis',
-        message:
-          'Yalna Seuy Bi Barkél ! Nous avons hâte de vous retrouver à la Maison Madera pour partager cette immense joie.',
-      },
-    ],
+    endpoint: 'https://script.google.com/macros/s/AKfycbwtDI4h_RAUSMIjPJBpz2RkW4nT84lerihLldSSjy3E2oTWErlYgvSl-GAzRv6Az41I/exec',
+    messages: [],
   },
 
   /* ---------- Capsule temporelle « Un message pour plus tard » ---------- */
@@ -199,7 +213,7 @@ window.INVITATION = {
   /* ---------- Musique d'ambiance (facultatif) ----------
      Déposez un fichier MP3 dans assets/ et indiquez son chemin ici (ex. "assets/musique.mp3").
      Laissez vide pour masquer le bouton musique. */
-  musique: '',
+  musique: 'assets/sound.ogg',
 
   /* ---------- Photo principale (facultatif) ---------- */
   photo: 'diop_couple.jpeg',

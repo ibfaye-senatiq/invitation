@@ -16,7 +16,7 @@
   --encre-douce: #6e4a4f;
 
   --serif: "Cormorant Garamond", "Times New Roman", serif;
-  --script: "Pinyon Script", "Snell Roundhand", cursive;
+  --script: "Lavishly Yours", cursive;
   --arabe: "Amiri", "Geeza Pro", "Traditional Arabic", serif;
 
   --douceur: cubic-bezier(.22, .7, .2, 1);
@@ -725,6 +725,9 @@ button, input, textarea { font: inherit; color: inherit; }
   font-size: 18.5px;
   line-height: 1.7;
   color: var(--encre);
+}
+.jalon-texte p + p {
+  margin-top: 12px;
 }
 
 /* Alternance zigzag : rangs pairs = texte à gauche, photo à droite */

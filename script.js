@@ -76,25 +76,28 @@
     const jalons = C.histoire || [];
     if (!zone || !jalons.length) return;
     zone.innerHTML = jalons
-      .map(
-        (j) => `<article class="jalon apparait">
+      .map((j) => {
+        const blocs = Array.isArray(j.texte) ? j.texte : [j.texte];
+        const paragraphes = blocs.map((t) => `<p>${echapper(t)}</p>`).join("");
+        return `<article class="jalon apparait">
         <span class="jalon-losange" aria-hidden="true"></span>
         <div class="jalon-photo">
           <img src="${echapper(j.photo)}" alt="${echapper(j.titre)}" loading="lazy">
         </div>
         <div class="jalon-texte">
           <h3>${echapper(j.titre)}</h3>
-          <p>${echapper(j.texte)}</p>
+          ${paragraphes}
         </div>
-      </article>`
-      )
+      </article>`;
+      })
       .join("");
   }
 
   /* ------------------------------------------------------ interlude */
   function dessinerInterlude() {
     const zone = $("#strophe");
-    const lignes = C.interlude || [];
+    const interlude = C.interlude;
+    const lignes = Array.isArray(interlude) ? interlude : (interlude && interlude.lignes) || [];
     if (!zone || !lignes.length) return;
     zone.innerHTML = lignes
       .map((l) => `<p class="strophe-ligne">${echapper(l)}</p>`)
@@ -301,10 +304,18 @@
       } catch (_) {}
     }
 
-    function afficherMots() {
-      const locaux = chargerLocaux();
+    function afficherMots(distants = []) {
       const initiaux = (C.livreDor && C.livreDor.messages) || [];
-      const tous = [...locaux, ...initiaux];
+      const locaux = chargerLocaux();
+      const vus = new Set();
+      const tous = [];
+      for (const m of [...distants, ...locaux, ...initiaux]) {
+        if (!m || !m.nom || !m.message) continue;
+        const cle = `${String(m.nom).trim().toLowerCase()}::${String(m.message).trim().toLowerCase()}`;
+        if (vus.has(cle)) continue;
+        vus.add(cle);
+        tous.push(m);
+      }
       grille.innerHTML = tous
         .map(
           (m, i) => `<article class="carte-mot" style="--inclinaison: ${inclinaisons[i % inclinaisons.length]}">
@@ -315,7 +326,21 @@
         .join("");
     }
 
+    let messagesDistants = [];
     afficherMots();
+
+    const endpoint = C.livreDor && C.livreDor.endpoint;
+    if (endpoint) {
+      fetch(endpoint)
+        .then((res) => (res.ok ? res.json() : []))
+        .then((data) => {
+          if (Array.isArray(data)) {
+            messagesDistants = data;
+            afficherMots(messagesDistants);
+          }
+        })
+        .catch(() => {});
+    }
 
     if (!btnOuvrir || !form) return;
 
@@ -353,7 +378,6 @@
       btnPublier.disabled = true;
       statut.textContent = "Publication en cours…";
 
-      const endpoint = C.livreDor && C.livreDor.endpoint;
       if (endpoint) {
         try {
           await fetch(endpoint, {
@@ -369,7 +393,7 @@
       const locaux = chargerLocaux();
       locaux.unshift({ nom, message });
       sauverLocaux(locaux);
-      afficherMots();
+      afficherMots(messagesDistants);
 
       form.reset();
       majValidation();
